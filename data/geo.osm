@@ -55956,9 +55956,9 @@
   </node>
   <node id="39241" action="modify" lat="49.70497873298" lon="28.82988451838" version="1">
     <tag k="country" v="UA"/>
-    <tag k="int_name" v="Kazatin 1"/>
-    <tag k="name" v="Козятин 1"/>
-    <tag k="name:pl" v="Koziatyn 1"/>
+    <tag k="int_name" v="Kazatin I"/>
+    <tag k="name" v="Козятин I"/>
+    <tag k="name:pl" v="Koziatyn I"/>
     <tag k="railway" v="station"/>
     <tag k="ref" v="125072"/>
   </node>
@@ -78785,7 +78785,7 @@
   <node id="61195" action="modify" lat="49.53038948357" lon="26.12973685741" version="1"/>
   <node id="61196" action="modify" lat="49.53022235944" lon="26.13102431774" version="1"/>
   <node id="61197" action="modify" lat="49.52979060553" lon="26.13435027838" version="1"/>
-  <node id="61198" action="modify" lat="49.52863463778" lon="26.14432809591" version="1">
+  <node id="61198" action="modify" lat="49.52900023295" lon="26.14113090276" version="1">
     <tag k="country" v="UA"/>
     <tag k="int_name" v="Pidvolochysk"/>
     <tag k="name" v="Підволочиськ"/>
@@ -91758,7 +91758,7 @@
     <tag k="railway" v="station"/>
     <tag k="ref" v="125486"/>
   </node>
-  <node id="90408" action="modify" lat="48.260469965" lon="28.93449604377" version="1">
+  <node id="90408" action="modify" lat="48.25998426097" lon="28.9346837984" version="1">
     <tag k="country" v="UA"/>
     <tag k="int_name" v="Rudnytsia"/>
     <tag k="name" v="Рудниця"/>
@@ -91766,15 +91766,8 @@
     <tag k="railway" v="station"/>
     <tag k="ref" v="125479"/>
   </node>
-  <node id="90409" action="modify" lat="48.09106862698" lon="29.12145808205" version="1">
-    <tag k="country" v="UA"/>
-    <tag k="int_name" v="Kodyma"/>
-    <tag k="name" v="Кодима"/>
-    <tag k="name:pl" v="Kodyma"/>
-    <tag k="railway" v="station"/>
-    <tag k="ref" v="125475"/>
-  </node>
-  <node id="90410" action="modify" lat="47.751416666" lon="29.527583333" version="1">
+  <node id="90409" action="modify" lat="48.09106862698" lon="29.12145808205" version="1"/>
+  <node id="90410" action="modify" lat="47.74999919063" lon="29.52862939452" version="1">
     <tag k="country" v="UA"/>
     <tag k="int_name" v="Podilsk"/>
     <tag k="name" v="Подільськ"/>
@@ -91784,7 +91777,7 @@
   </node>
   <node id="90411" action="modify" lat="46.85025141667" lon="30.07364898652" version="1">
     <tag k="country" v="UA"/>
-    <tag k="int_name" v="Rozdilna-1"/>
+    <tag k="int_name" v="Rozdilna I"/>
     <tag k="name" v="Роздільна I"/>
     <tag k="name:pl" v="Rozdzielna I"/>
     <tag k="railway" v="station"/>
@@ -92410,9 +92403,8 @@
   <node id="91022" action="modify" lat="47.76370139802" lon="29.5234501335" version="1"/>
   <node id="91023" action="modify" lat="47.75735461644" lon="29.52434062421" version="1"/>
   <node id="91024" action="modify" lat="47.75617532764" lon="29.52473222673" version="1"/>
-  <node id="91025" action="modify" lat="47.75366879757" lon="29.52609479159" version="1"/>
-  <node id="91026" action="modify" lat="47.74911886981" lon="29.52904522151" version="1"/>
-  <node id="91027" action="modify" lat="47.74757688965" lon="29.5301449272" version="1"/>
+  <node id="91025" action="modify" lat="47.75372650318" lon="29.5262771818" version="1"/>
+  <node id="91027" action="modify" lat="47.74754081939" lon="29.53024148672" version="1"/>
   <node id="91028" action="modify" lat="47.74351883065" lon="29.53274666727" version="1"/>
   <node id="91029" action="modify" lat="47.73876057688" lon="29.5358794874" version="1"/>
   <node id="91030" action="modify" lat="47.73567595536" lon="29.5378214094" version="1"/>
@@ -93051,6 +93043,15 @@
   <node id="91663" action="modify" lat="46.46434940231" lon="30.74060708016" version="1"/>
   <node id="91664" action="modify" lat="46.463699071" lon="30.74052124947" version="1"/>
   <node id="91665" action="modify" lat="46.46291293479" lon="30.74033349618" version="1"/>
+  <node id="91666" action="modify" lat="48.08896829538" lon="29.12484602028" version="1">
+    <tag k="country" v="UA"/>
+    <tag k="int_name" v="Kodyma"/>
+    <tag k="name" v="Кодима"/>
+    <tag k="name:pl" v="Kodyma"/>
+    <tag k="railway" v="station"/>
+    <tag k="ref" v="125475"/>
+  </node>
+  <node id="91667" action="modify" lat="49.52862069984" lon="26.14411353528" version="1"/>
   <way id="1" action="modify" version="1">
     <nd ref="15250"/>
     <nd ref="15249"/>
@@ -157825,6 +157826,7 @@
     <nd ref="61196"/>
     <nd ref="61197"/>
     <nd ref="61198"/>
+    <nd ref="91667"/>
     <nd ref="61199"/>
     <nd ref="61200"/>
     <nd ref="61201"/>
@@ -166550,6 +166552,7 @@
     <nd ref="90776"/>
     <nd ref="90409"/>
     <nd ref="90777"/>
+    <nd ref="91666"/>
     <nd ref="90778"/>
     <nd ref="90779"/>
     <nd ref="90780"/>
@@ -166799,7 +166802,6 @@
     <nd ref="91024"/>
     <nd ref="91025"/>
     <nd ref="90410"/>
-    <nd ref="91026"/>
     <nd ref="91027"/>
     <nd ref="91028"/>
     <nd ref="91029"/>
