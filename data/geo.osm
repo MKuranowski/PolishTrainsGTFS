@@ -10261,7 +10261,7 @@
     <tag k="ref:ibnr" v="7281"/>
   </node>
   <node id="1701" action="modify" lat="51.40103624019" lon="17.65351483069" version="1">
-    <tag k="name" v="Międzybórz Sycowski"/>
+    <tag k="name" v="Międzybórz"/>
     <tag k="railway" v="station"/>
     <tag k="ref" v="46128"/>
     <tag k="ref:ibnr" v="7283"/>
@@ -10346,13 +10346,13 @@
     <tag k="ref:ibnr" v="7317"/>
   </node>
   <node id="1715" action="modify" lat="52.65766909515" lon="16.8297475029" version="1">
-    <tag k="name" v="Oborniki Wielkopolskie"/>
+    <tag k="name" v="Oborniki"/>
     <tag k="railway" v="station"/>
     <tag k="ref" v="29603"/>
     <tag k="ref:ibnr" v="7320"/>
   </node>
   <node id="1716" action="modify" lat="52.64561481549" lon="16.8202492644" version="1">
-    <tag k="name" v="Oborniki Wielkopolskie Miasto"/>
+    <tag k="name" v="Oborniki Miasto"/>
     <tag k="railway" v="station"/>
     <tag k="ref" v="29645"/>
     <tag k="ref:ibnr" v="7321"/>
