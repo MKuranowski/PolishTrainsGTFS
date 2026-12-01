@@ -9,7 +9,6 @@ import (
 	"iter"
 	"slices"
 	"strconv"
-	"time"
 
 	"github.com/MKuranowski/PolishTrainsGTFS/polish_trains_gtfs/realtime/fact"
 	"github.com/MKuranowski/PolishTrainsGTFS/polish_trains_gtfs/realtime/schedules"
@@ -69,7 +68,7 @@ func TripUpdate(real *source.OperationTrain, static *schedules.Package, stats *S
 
 			if i == 0 {
 				updates[i].Detour = true
-				updates[i].StopTimes = getDetourStopTimeUpdates(real.Stops, static.Stops)
+				updates[i].StopTimes = getDetourStopTimeUpdates(real.Stops, static)
 			} else {
 				updates[i].Cancelled = true
 			}
@@ -107,8 +106,9 @@ func TripUpdate(real *source.OperationTrain, static *schedules.Package, stats *S
 			update.Cancelled = true
 		} else {
 			update.Confirmed = realUpdate.Confirmed
-			update.Arrival = time.Time(realUpdate.LiveArrival)
-			update.Departure = time.Time(realUpdate.LiveDeparture)
+			stopTimezone := static.StopTimezones[st.StopID]
+			update.Arrival = realUpdate.LiveArrival.AsLocalTimeIn(stopTimezone)
+			update.Departure = realUpdate.LiveDeparture.AsLocalTimeIn(stopTimezone)
 			update.Platform = st.Platform
 			update.Track = st.Track
 		}
@@ -163,18 +163,19 @@ func getAllRealStopIDs(stops []*source.OperationTrainStop, canonicalStops map[st
 	}
 }
 
-func getDetourStopTimeUpdates(stops []*source.OperationTrainStop, canonicalStops map[string]string) []*fact.StopTimeUpdate {
+func getDetourStopTimeUpdates(stops []*source.OperationTrainStop, static *schedules.Package) []*fact.StopTimeUpdate {
 	updates := make([]*fact.StopTimeUpdate, 0, len(stops))
 	idx := 1000
 
 	for _, stop := range stops {
-		stopID := canonicalStops[strconv.Itoa(stop.StopID)]
+		stopID := static.Stops[strconv.Itoa(stop.StopID)]
 		if stopID != "" && !stop.Cancelled {
+			stopTimezone := static.StopTimezones[stopID]
 			updates = append(updates, &fact.StopTimeUpdate{
 				Sequence:  idx,
 				StopID:    stopID + "_FALLBACK",
-				Arrival:   time.Time(stop.LiveArrival),
-				Departure: time.Time(stop.LiveDeparture),
+				Arrival:   stop.LiveArrival.AsLocalTimeIn(stopTimezone),
+				Departure: stop.LiveDeparture.AsLocalTimeIn(stopTimezone),
 				Confirmed: stop.Confirmed,
 			})
 			idx++
