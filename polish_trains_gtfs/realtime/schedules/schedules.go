@@ -6,6 +6,7 @@ package schedules
 import (
 	"iter"
 	"slices"
+	"time"
 
 	"github.com/MKuranowski/PolishTrainsGTFS/polish_trains_gtfs/realtime/util/set"
 	"github.com/MKuranowski/PolishTrainsGTFS/polish_trains_gtfs/realtime/util/time2"
@@ -79,6 +80,7 @@ type StopTime struct {
 type Package struct {
 	Dates                 FeedDates
 	Stops                 map[string]string
+	StopTimezones         map[string]*time.Location
 	Trips                 map[TripID]*Trip
 	TripsByNumber         map[NumberID]*Trip
 	AlternativeTripLookup map[TripID]NumberID

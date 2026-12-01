@@ -48,3 +48,13 @@ func (t *LocalTime) UnmarshalText(data []byte) error {
 	*t = LocalTime(parsed)
 	return err
 }
+
+func (t LocalTime) AsLocalTimeIn(loc *time.Location) time.Time {
+	tt := time.Time(t)
+	if loc == nil || tt.IsZero() {
+		return tt
+	}
+	y, m, d := tt.Date()
+	h, mi, s := tt.Clock()
+	return time.Date(y, m, d, h, mi, s, 0, loc)
+}

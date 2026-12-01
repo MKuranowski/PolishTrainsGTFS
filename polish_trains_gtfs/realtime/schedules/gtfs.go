@@ -16,6 +16,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/MKuranowski/PolishTrainsGTFS/polish_trains_gtfs/realtime/util/mcsv"
 	"github.com/MKuranowski/PolishTrainsGTFS/polish_trains_gtfs/realtime/util/time2"
@@ -100,7 +101,7 @@ func LoadGTFS(gtfs fs.FS) (p *Package, err error) {
 			return nil, err
 		}
 		defer f.Close()
-		p.Stops, err = LoadGTFSStops(f)
+		p.Stops, p.StopTimezones, err = LoadGTFSStops(f)
 		if err != nil {
 			return nil, err
 		}
@@ -185,16 +186,25 @@ func LoadGTFSFeedDates(feedInfo io.Reader) (d FeedDates, err error) {
 	return
 }
 
-func LoadGTFSStops(stops io.Reader) (map[string]string, error) {
+func LoadGTFSStops(stops io.Reader) (map[string]string, map[string]*time.Location, error) {
 	// First, load stops.txt and load viable ids
 	allIDs := make(map[string][]string)
 	secondaryIDs := make(map[string]string)
+	timezones := make(map[string]*time.Location)
 
 	r := mcsv.NewReader(stops)
 	for row := range r.Iter() {
 		stopID := row["stop_id"]
 		if stopID == "" {
-			return nil, ErrGTFSInvalidValue{"stops.txt", "stop_id", r.Line(), nil}
+			return nil, nil, ErrGTFSInvalidValue{"stops.txt", "stop_id", r.Line(), nil}
+		}
+
+		if tzName := row["stop_timezone"]; tzName != "" {
+			tz, err := time.LoadLocation(tzName)
+			if err != nil {
+				return nil, nil, ErrGTFSInvalidValue{"stops.txt", "stop_timezone", r.Line(), err}
+			}
+			timezones[stopID] = tz
 		}
 
 		stationID, _, _ := strings.Cut(stopID, "_")
@@ -206,7 +216,7 @@ func LoadGTFSStops(stops io.Reader) (map[string]string, error) {
 		}
 	}
 	if err := r.Err(); err != nil {
-		return nil, fmt.Errorf("stops.txt: %w", err)
+		return nil, nil, fmt.Errorf("stops.txt: %w", err)
 	}
 
 	// Second, for each station, pick a canonical GTFS stop_id.
@@ -231,7 +241,7 @@ func LoadGTFSStops(stops io.Reader) (map[string]string, error) {
 	// no normalize P9 ID to the standard one
 	canonicalIDs["34868"] = "33506"
 
-	return canonicalIDs, nil
+	return canonicalIDs, timezones, nil
 }
 
 func pickCanonicalStopID(used []string) string {
