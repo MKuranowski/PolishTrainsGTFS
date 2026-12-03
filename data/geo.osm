@@ -90211,12 +90211,20 @@
   <node id="70231" action="modify" lat="50.54359936125" lon="21.13851068258" version="1"/>
   <node id="70232" action="modify" lat="50.54471751267" lon="21.14117143393" version="1"/>
   <node id="70233" action="modify" lat="50.54755368029" lon="21.14808080435" version="1"/>
-  <node id="70234" action="modify" lat="50.55141223057" lon="21.15745780706" version="1"/>
+  <node id="70234" action="modify" lat="50.55141223057" lon="21.15745780706" version="1">
+    <tag k="name" v="Staszów"/>
+    <tag k="railway" v="station"/>
+    <tag k="ref" v="64154"/>
+  </node>
   <node id="70235" action="modify" lat="50.55422072935" lon="21.16445300817" version="1"/>
   <node id="70236" action="modify" lat="50.55484784701" lon="21.16702792883" version="1"/>
   <node id="70237" action="modify" lat="50.55517503551" lon="21.1696672225" version="1"/>
   <node id="70238" action="modify" lat="50.55543405814" lon="21.17425916433" version="1"/>
-  <node id="70239" action="modify" lat="50.55552948717" lon="21.17855069876" version="1"/>
+  <node id="70239" action="modify" lat="50.55552948717" lon="21.17855069876" version="1">
+    <tag k="name" v="Staszów Wschodni"/>
+    <tag k="railway" v="station"/>
+    <tag k="ref" v="281408"/>
+  </node>
   <node id="70240" action="modify" lat="50.55539315992" lon="21.18024585485" version="1"/>
   <node id="70241" action="modify" lat="50.55501144154" lon="21.18256328344" version="1"/>
   <node id="70242" action="modify" lat="50.55370266935" lon="21.18951556921" version="1"/>
@@ -93052,6 +93060,145 @@
     <tag k="ref" v="125475"/>
   </node>
   <node id="91667" action="modify" lat="49.52862069984" lon="26.14411353528" version="1"/>
+  <node id="91668" action="modify" lat="49.75634737833" lon="22.81246243558" version="1">
+    <tag k="name" v="Piekulice"/>
+    <tag k="railway" v="station"/>
+    <tag k="ref" v="84426"/>
+  </node>
+  <node id="91669" action="modify" lat="49.7200886274" lon="22.8304320547" version="1">
+    <tag k="name" v="Hermanowice"/>
+    <tag k="railway" v="station"/>
+    <tag k="ref" v="84475"/>
+  </node>
+  <node id="91670" action="modify" lat="49.7009225601" lon="22.82800603002" version="1">
+    <tag k="name" v="Malhowice"/>
+    <tag k="railway" v="station"/>
+    <tag k="ref" v="84483"/>
+  </node>
+  <node id="91671" action="modify" lat="49.7834843351" lon="22.78980731428" version="1"/>
+  <node id="91672" action="modify" lat="49.78336310595" lon="22.79065489233" version="1"/>
+  <node id="91673" action="modify" lat="49.78308947331" lon="22.79150783479" version="1"/>
+  <node id="91674" action="modify" lat="49.78267729306" lon="22.79221056819" version="1"/>
+  <node id="91675" action="modify" lat="49.78209538066" lon="22.79278992534" version="1"/>
+  <node id="91676" action="modify" lat="49.78146496767" lon="22.79320834994" version="1"/>
+  <node id="91677" action="modify" lat="49.7799200748" lon="22.79412030101" version="1"/>
+  <node id="91678" action="modify" lat="49.77478624288" lon="22.79716729045" version="1"/>
+  <node id="91679" action="modify" lat="49.77185535003" lon="22.79886244655" version="1"/>
+  <node id="91680" action="modify" lat="49.77017849474" lon="22.79982804179" version="1"/>
+  <node id="91681" action="modify" lat="49.76844614529" lon="22.80121206164" version="1"/>
+  <node id="91682" action="modify" lat="49.76726118262" lon="22.80256389499" version="1"/>
+  <node id="91683" action="modify" lat="49.76624943717" lon="22.80400155902" version="1"/>
+  <node id="91684" action="modify" lat="49.76256262442" lon="22.80901192546" version="1"/>
+  <node id="91685" action="modify" lat="49.76146068424" lon="22.81049250484" version="1"/>
+  <node id="91686" action="modify" lat="49.76060129212" lon="22.81151174426" version="1"/>
+  <node id="91687" action="modify" lat="49.75945772254" lon="22.81221984744" version="1"/>
+  <node id="91688" action="modify" lat="49.75851512369" lon="22.81248806834" version="1"/>
+  <node id="91689" action="modify" lat="49.75769033468" lon="22.81253098369" version="1"/>
+  <node id="91690" action="modify" lat="49.75369788029" lon="22.81234859347" version="1"/>
+  <node id="91691" action="modify" lat="49.7529908489" lon="22.81226276278" version="1"/>
+  <node id="91692" action="modify" lat="49.75214517037" lon="22.81186579585" version="1"/>
+  <node id="91693" action="modify" lat="49.75152823165" lon="22.81132935405" version="1"/>
+  <node id="91694" action="modify" lat="49.75004477384" lon="22.80922650218" version="1"/>
+  <node id="91695" action="modify" lat="49.7489702784" lon="22.80818580508" version="1"/>
+  <node id="91696" action="modify" lat="49.74784723192" lon="22.8077137363" version="1"/>
+  <node id="91697" action="modify" lat="49.7469044074" lon="22.80783175349" version="1"/>
+  <node id="91698" action="modify" lat="49.74594769907" lon="22.80826090693" version="1"/>
+  <node id="91699" action="modify" lat="49.74240494092" lon="22.80999897838" version="1"/>
+  <node id="91700" action="modify" lat="49.74021398645" lon="22.81106113315" version="1"/>
+  <node id="91701" action="modify" lat="49.73904220121" lon="22.81191944003" version="1"/>
+  <node id="91702" action="modify" lat="49.73695510535" lon="22.81437634349" version="1"/>
+  <node id="91703" action="modify" lat="49.7312342066" lon="22.82102821112" version="1"/>
+  <node id="91704" action="modify" lat="49.72990962718" lon="22.82250880122" version="1"/>
+  <node id="91705" action="modify" lat="49.72832841479" lon="22.82378553271" version="1"/>
+  <node id="91706" action="modify" lat="49.72512422122" lon="22.8263711822" version="1"/>
+  <node id="91707" action="modify" lat="49.72132330183" lon="22.82945035815" version="1"/>
+  <node id="91708" action="modify" lat="49.71719605423" lon="22.83276556849" version="1"/>
+  <node id="91709" action="modify" lat="49.71396337668" lon="22.83539413333" version="1"/>
+  <node id="91710" action="modify" lat="49.71324882879" lon="22.83586620212" version="1"/>
+  <node id="91711" action="modify" lat="49.71261752045" lon="22.83614515185" version="1"/>
+  <node id="91712" action="modify" lat="49.711791951" lon="22.83622025371" version="1"/>
+  <node id="91713" action="modify" lat="49.71098718072" lon="22.83609150767" version="1"/>
+  <node id="91714" action="modify" lat="49.71016852142" lon="22.83572672725" version="1"/>
+  <node id="91715" action="modify" lat="49.70900294877" lon="22.83488987803" version="1"/>
+  <node id="91716" action="modify" lat="49.70537423103" lon="22.83208965182" version="1"/>
+  <node id="91717" action="modify" lat="50.43858411614" lon="21.30973967421" version="1">
+    <tag k="name" v="Połaniec"/>
+    <tag k="railway" v="station"/>
+    <tag k="ref" v="64287"/>
+  </node>
+  <node id="91718" action="modify" lat="50.44361633403" lon="21.29517730874" version="1">
+    <tag k="name" v="Połaniec Północny"/>
+    <tag k="railway" v="station"/>
+    <tag k="ref" v="281407"/>
+  </node>
+  <node id="91719" action="modify" lat="50.55412132396" lon="21.18729166881" version="1"/>
+  <node id="91720" action="modify" lat="50.5530005458" lon="21.19184373736" version="1"/>
+  <node id="91721" action="modify" lat="50.55164400622" lon="21.19771239996" version="1"/>
+  <node id="91722" action="modify" lat="50.55066236036" lon="21.20187518835" version="1"/>
+  <node id="91723" action="modify" lat="50.54972159723" lon="21.20438573599" version="1"/>
+  <node id="91724" action="modify" lat="50.54865810326" lon="21.2063812995" version="1"/>
+  <node id="91725" action="modify" lat="50.54721280378" lon="21.20829103231" version="1"/>
+  <node id="91726" action="modify" lat="50.54539929931" lon="21.20979306936" version="1"/>
+  <node id="91727" action="modify" lat="50.54317663856" lon="21.21082303762" version="1"/>
+  <node id="91728" action="modify" lat="50.5409265992" lon="21.21090886831" version="1"/>
+  <node id="91729" action="modify" lat="50.53508963307" lon="21.20970723867" version="1"/>
+  <node id="91730" action="modify" lat="50.53369847381" lon="21.20949266195" version="1"/>
+  <node id="91731" action="modify" lat="50.53166621645" lon="21.20964286566" version="1"/>
+  <node id="91732" action="modify" lat="50.52997487512" lon="21.21028659582" version="1"/>
+  <node id="91733" action="modify" lat="50.52502326121" lon="21.21275422812" version="1"/>
+  <node id="91734" action="modify" lat="50.51727423863" lon="21.21665952444" version="1"/>
+  <node id="91735" action="modify" lat="50.51181641698" lon="21.2193846488" version="1"/>
+  <node id="91736" action="modify" lat="50.50845954329" lon="21.22103688955" version="1"/>
+  <node id="91737" action="modify" lat="50.50637161122" lon="21.22234580755" version="1"/>
+  <node id="91738" action="modify" lat="50.50465206843" lon="21.22399804831" version="1"/>
+  <node id="91739" action="modify" lat="50.50294611093" lon="21.22631547689" version="1"/>
+  <node id="91740" action="modify" lat="50.50148576235" lon="21.22878310919" version="1"/>
+  <node id="91741" action="modify" lat="50.4962172137" lon="21.23957631826" version="1"/>
+  <node id="91742" action="modify" lat="50.490088033" lon="21.25200031042" version="1"/>
+  <node id="91743" action="modify" lat="50.48734397729" lon="21.25747201681" version="1"/>
+  <node id="91744" action="modify" lat="50.48621081327" lon="21.25916717291" version="1"/>
+  <node id="91745" action="modify" lat="50.4842857374" lon="21.26131294012" version="1"/>
+  <node id="91746" action="modify" lat="50.47860562391" lon="21.26708505392" version="1"/>
+  <node id="91747" action="modify" lat="50.47236490464" lon="21.2734150672" version="1"/>
+  <node id="91748" action="modify" lat="50.46981102486" lon="21.27596853018" version="1"/>
+  <node id="91749" action="modify" lat="50.4684042835" lon="21.27708432913" version="1"/>
+  <node id="91750" action="modify" lat="50.46493505312" lon="21.27905843496" version="1"/>
+  <node id="91751" action="modify" lat="50.45645212272" lon="21.28375766516" version="1"/>
+  <node id="91752" action="modify" lat="50.45285905428" lon="21.28568885565" version="1"/>
+  <node id="91753" action="modify" lat="50.45091895711" lon="21.28704068899" version="1"/>
+  <node id="91754" action="modify" lat="50.44966195028" lon="21.28815648794" version="1"/>
+  <node id="91755" action="modify" lat="50.44701119598" lon="21.29120347738" version="1"/>
+  <node id="91756" action="modify" lat="50.4424335129" lon="21.29658935308" version="1"/>
+  <node id="91757" action="modify" lat="50.44168191068" lon="21.29776952505" version="1"/>
+  <node id="91758" action="modify" lat="50.44114894914" lon="21.29918573141" version="1"/>
+  <node id="91759" action="modify" lat="50.44057498385" lon="21.30143878698" version="1"/>
+  <node id="91760" action="modify" lat="50.53162132433" lon="20.99336949214" version="1">
+    <tag k="name" v="Podlesie Tuczępy"/>
+    <tag k="railway" v="station"/>
+    <tag k="ref" v="281410"/>
+  </node>
+  <node id="91761" action="modify" lat="50.57481694489" lon="20.87830377558" version="1">
+    <tag k="name" v="Raczyce"/>
+    <tag k="railway" v="station"/>
+    <tag k="ref" v="281411"/>
+  </node>
+  <node id="91762" action="modify" lat="50.6078746199" lon="20.73441443894" version="1">
+    <tag k="name" v="Chmielnik"/>
+    <tag k="railway" v="station"/>
+    <tag k="ref" v="64261"/>
+  </node>
+  <node id="91763" action="modify" lat="50.60627356617" lon="20.7466094955" version="1">
+    <tag k="name" v="Chmielnik Wschodni"/>
+    <tag k="railway" v="station"/>
+    <tag k="ref" v="281409"/>
+  </node>
+  <node id="91764" action="modify" lat="49.78193257902" lon="22.79303669393" version="1"/>
+  <node id="91765" action="modify" lat="49.78231013139" lon="22.79294549882" version="1"/>
+  <node id="91766" action="modify" lat="49.78278466552" lon="22.79306351602" version="1"/>
+  <node id="91767" action="modify" lat="49.78323148538" lon="22.793294186" version="1"/>
+  <node id="91768" action="modify" lat="49.78353629036" lon="22.79360532224" version="1"/>
+  <node id="91769" action="modify" lat="49.7838341661" lon="22.79406666219" version="1"/>
+  <node id="91770" action="modify" lat="49.78396232138" lon="22.79437243402" version="1"/>
   <way id="1" action="modify" version="1">
     <nd ref="15250"/>
     <nd ref="15249"/>
@@ -165406,11 +165553,13 @@
     <nd ref="70114"/>
     <nd ref="70115"/>
     <nd ref="70116"/>
+    <nd ref="91762"/>
     <nd ref="70117"/>
     <nd ref="70118"/>
     <nd ref="70119"/>
     <nd ref="70120"/>
     <nd ref="70121"/>
+    <nd ref="91763"/>
     <nd ref="70122"/>
     <nd ref="70123"/>
     <nd ref="70124"/>
@@ -165450,6 +165599,7 @@
     <nd ref="70158"/>
     <nd ref="70159"/>
     <nd ref="70160"/>
+    <nd ref="91761"/>
     <nd ref="70161"/>
     <nd ref="70162"/>
     <nd ref="70163"/>
@@ -165479,6 +165629,7 @@
     <nd ref="70187"/>
     <nd ref="70188"/>
     <nd ref="70189"/>
+    <nd ref="91760"/>
     <nd ref="70190"/>
     <nd ref="70191"/>
     <nd ref="70192"/>
@@ -165531,6 +165682,7 @@
     <nd ref="70239"/>
     <nd ref="70240"/>
     <nd ref="70241"/>
+    <nd ref="91719"/>
     <nd ref="70242"/>
     <nd ref="70243"/>
     <nd ref="70244"/>
@@ -167443,6 +167595,117 @@
     <nd ref="91663"/>
     <nd ref="91662"/>
     <nd ref="90412"/>
+    <tag k="railway" v="rail"/>
+  </way>
+  <way id="557" action="modify" version="1">
+    <nd ref="19638"/>
+    <nd ref="91671"/>
+    <nd ref="91672"/>
+    <nd ref="91673"/>
+    <nd ref="91674"/>
+    <nd ref="91675"/>
+    <nd ref="91676"/>
+    <nd ref="91677"/>
+    <nd ref="91678"/>
+    <nd ref="91679"/>
+    <nd ref="91680"/>
+    <nd ref="91681"/>
+    <nd ref="91682"/>
+    <nd ref="91683"/>
+    <nd ref="91684"/>
+    <nd ref="91685"/>
+    <nd ref="91686"/>
+    <nd ref="91687"/>
+    <nd ref="91688"/>
+    <nd ref="91689"/>
+    <nd ref="91668"/>
+    <nd ref="91690"/>
+    <nd ref="91691"/>
+    <nd ref="91692"/>
+    <nd ref="91693"/>
+    <nd ref="91694"/>
+    <nd ref="91695"/>
+    <nd ref="91696"/>
+    <nd ref="91697"/>
+    <nd ref="91698"/>
+    <nd ref="91699"/>
+    <nd ref="91700"/>
+    <nd ref="91701"/>
+    <nd ref="91702"/>
+    <nd ref="91703"/>
+    <nd ref="91704"/>
+    <nd ref="91705"/>
+    <nd ref="91706"/>
+    <nd ref="91707"/>
+    <nd ref="91669"/>
+    <nd ref="91708"/>
+    <nd ref="91709"/>
+    <nd ref="91710"/>
+    <nd ref="91711"/>
+    <nd ref="91712"/>
+    <nd ref="91713"/>
+    <nd ref="91714"/>
+    <nd ref="91715"/>
+    <nd ref="91716"/>
+    <nd ref="91670"/>
+    <tag k="railway" v="rail"/>
+  </way>
+  <way id="558" action="modify" version="1">
+    <nd ref="91719"/>
+    <nd ref="91720"/>
+    <nd ref="91721"/>
+    <nd ref="91722"/>
+    <nd ref="91723"/>
+    <nd ref="91724"/>
+    <nd ref="91725"/>
+    <nd ref="91726"/>
+    <nd ref="91727"/>
+    <nd ref="91728"/>
+    <nd ref="91729"/>
+    <nd ref="91730"/>
+    <nd ref="91731"/>
+    <nd ref="91732"/>
+    <nd ref="91733"/>
+    <nd ref="91734"/>
+    <nd ref="91735"/>
+    <nd ref="91736"/>
+    <nd ref="91737"/>
+    <nd ref="91738"/>
+    <nd ref="91739"/>
+    <nd ref="91740"/>
+    <nd ref="91741"/>
+    <nd ref="91742"/>
+    <nd ref="91743"/>
+    <nd ref="91744"/>
+    <nd ref="91745"/>
+    <nd ref="91746"/>
+    <nd ref="91747"/>
+    <nd ref="91748"/>
+    <nd ref="91749"/>
+    <nd ref="91750"/>
+    <nd ref="91751"/>
+    <nd ref="91752"/>
+    <nd ref="91753"/>
+    <nd ref="91754"/>
+    <nd ref="91755"/>
+    <nd ref="91718"/>
+    <nd ref="91756"/>
+    <nd ref="91757"/>
+    <nd ref="91758"/>
+    <nd ref="91759"/>
+    <nd ref="91717"/>
+    <tag k="railway" v="rail"/>
+  </way>
+  <way id="559" action="modify" version="1">
+    <nd ref="91676"/>
+    <nd ref="91764"/>
+    <nd ref="91765"/>
+    <nd ref="91766"/>
+    <nd ref="91767"/>
+    <nd ref="91768"/>
+    <nd ref="91769"/>
+    <nd ref="91770"/>
+    <nd ref="19642"/>
     <tag k="railway" v="rail"/>
   </way>
 </osm>
