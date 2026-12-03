@@ -4,12 +4,48 @@ KS:
       select:
         - {name: 'ZSSK'}
         - {name: 'ESKO S7'}
-    - route_code: "S6"
+    - route_code: "S18"
       select:
-        - {number: '94623'}
-    - route_code: "S71"
-      select:
-        - {number: '94239'}
+        - {number: '40700'}
+        - {number: '40702'}
+        - {number: '40706'}
+        - {number: '40710'}
+        - {number: '40714'}
+        - {number: '40718'}
+        - {number: '40722'}
+        - {number: '40726'}
+        - {number: '40730'}
+        - {number: '40732'}
+        - {number: '40736'}
+        - {number: '40740'}
+        - {number: '40744'}
+        - {number: '40748'}
+        - {number: '40752'}
+        - {number: '40756'}
+        - {number: '40760'}
+        - {number: '40764'}
+        - {number: '40766'}
+        - {number: '40768'}
+        - {number: '44701'}
+        - {number: '44705'}
+        - {number: '44709'}
+        - {number: '44713'}
+        - {number: '44717'}
+        - {number: '44721'}
+        - {number: '44725'}
+        - {number: '44727'}
+        - {number: '44731'}
+        - {number: '44735'}
+        - {number: '44739'}
+        - {number: '44743'}
+        - {number: '44747'}
+        - {number: '44751'}
+        - {number: '44755'}
+        - {number: '44759'}
+        - {number: '44763'}
+        - {number: '44765'}
+        - {number: '44767'}
+        - {number: '44769'}
     - route_code: '\1'
       select: [{name: '/(S[0-9]{1,2})'}]
     - route_code: '\1'
@@ -244,41 +280,5 @@ PR:
       select: [{name: '^(S[0-9])$', passes_through: [6122]}]
     - route_code: 'PKA'
       select: [{name: 'PODKARPACKA KOLEJ AGLOMERACYJNA'}]
-    - route_code: ''
-      select: [{retain: true}]
-
-KM:
-  routes:
-    - route_code: 'R1'
-      select:
-        - {number: '11252/3'}
-        - {number: '19226/7'}
-    - route_code: 'RE1'
-      select:
-        - {number: '31118/9'}
-    - route_code: 'R60'
-      select:
-        - {number: '19235'}
-    - route_code: 'R7'
-      select:
-        - {number: '11215'}
-        - {number: '11239'}
-        - {number: '11256'}
-        - {number: '11258'}
-        - {number: '11262'}
-        - {number: '19237'}
-        - {number: '19239'}
-        - {number: '19258'}
-        - {number: '19260'}
-        - {number: '19262'}
-    - route_code: ''
-      select: [{retain: true}]
-
-SKM:
-  routes:
-    - route_code: 'S40'
-      select:
-        - {number: '98338/9'}
-        - {number: '11338/9'}
     - route_code: ''
       select: [{retain: true}]
