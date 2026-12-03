@@ -26,6 +26,8 @@ class PlatformTrack(NamedTuple):
 class StationToUpdate(NamedTuple):
     station_id: str
     name: str
+    lat: float
+    lon: float
     trips: defaultdict[PlatformTrack, list[TripStop]]
 
 
@@ -248,7 +250,7 @@ class LoadStations(Task):
         to_update = dict[str, StationToUpdate]()
         # FIXME: use arrival_platform and arrival_track when (departure) platform is fake
         with db.raw_execute(
-            "SELECT stop_id, name, trip_id, stop_sequence, platform, "
+            "SELECT stop_id, name, lat, lon, trip_id, stop_sequence, platform, "
             " json_extract(t.extra_fields_json, '$.track'), "
             " json_extract(t.extra_fields_json, '$.arrival_platform'), "
             " json_extract(t.extra_fields_json, '$.arrival_track') "
@@ -257,18 +259,20 @@ class LoadStations(Task):
             for row in q:
                 stop_id = cast(str, row[0])
                 stop_name = cast(str, row[1])
-                trip_id = cast(str, row[2])
-                stop_sequence = cast(int, row[3])
+                stop_lat = cast(float, row[2])
+                stop_lon = cast(float, row[3])
+                trip_id = cast(str, row[4])
+                stop_sequence = cast(int, row[5])
 
                 # Resolve the platform
-                dep_platform = cast(str, row[4])
-                arr_platform = cast(str, row[6]) or ""
+                dep_platform = cast(str, row[6])
+                arr_platform = cast(str, row[8]) or ""
                 platform = arr_platform if dep_platform in FAKE_PLATFORMS else dep_platform
 
                 # Resolve the track, but only for non-fake platforms
                 if platform not in FAKE_PLATFORMS:
-                    dep_track = (cast(str | None, row[5]) or "").upper()
-                    arr_track = (cast(str | None, row[7]) or "").upper()
+                    dep_track = (cast(str | None, row[7]) or "").upper()
+                    arr_track = (cast(str | None, row[9]) or "").upper()
                     if dep_platform in FAKE_PLATFORMS:
                         track = arr_track or dep_track
                     else:
@@ -278,7 +282,13 @@ class LoadStations(Task):
 
                 key = PlatformTrack(platform, track)
                 if (station := to_update.get(stop_id)) is None:
-                    station = StationToUpdate(stop_id, stop_name, defaultdict(list))
+                    station = StationToUpdate(
+                        stop_id,
+                        stop_name,
+                        stop_lat,
+                        stop_lon,
+                        defaultdict(list),
+                    )
                     to_update[stop_id] = station
 
                 station.trips[key].append(TripStop(trip_id, stop_sequence))
@@ -301,7 +311,7 @@ class LoadStations(Task):
             raise MultipleDataErrors(
                 "LoadStations",
                 [
-                    DataError(f"Missing data for {i.station_id} {i.name!r}")
+                    DataError(f"Missing data for {i.station_id} {i.name!r} ({i.lat}, {i.lon})")
                     for i in self.to_update.values()
                 ],
             )

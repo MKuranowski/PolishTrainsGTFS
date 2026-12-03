@@ -4,7 +4,7 @@
 from collections.abc import Iterable
 from datetime import UTC, datetime
 from operator import itemgetter
-from typing import IO, cast
+from typing import IO, NamedTuple, cast
 from zoneinfo import ZoneInfo
 
 from impuls import DBConnection, Task, TaskRuntime
@@ -29,6 +29,12 @@ DAY = 24 * HOUR
 TZ = ZoneInfo("Europe/Warsaw")
 
 
+class _StopDetails(NamedTuple):
+    name: str = ""
+    lat: float = 0.0
+    lon: float = 0.0
+
+
 class LoadSchedules(Task):
     def __init__(self, r: str = "schedules.json") -> None:
         super().__init__()
@@ -37,14 +43,14 @@ class LoadSchedules(Task):
         self.calendars = CalendarGenerator("PLK_")
         self.agency_names = dict[str, str]()
         self.route_names = dict[str, str]()
-        self.stop_names = dict[int, str]()
+        self.stop_details = dict[int, _StopDetails]()
         self.used_trip_ids = set[str]()
 
     def clear(self) -> None:
         self.calendars.clear()
         self.agency_names.clear()
         self.route_names.clear()
-        self.stop_names.clear()
+        self.stop_details.clear()
         self.used_trip_ids.clear()
 
     def execute(self, r: TaskRuntime) -> None:
@@ -116,7 +122,11 @@ class LoadSchedules(Task):
 
     def load_stops(self, f: IO[bytes]) -> None:
         for _, stop in json.object_iter(f, "dc.st"):
-            self.stop_names[stop["id"]] = stop.get("nm", "")
+            self.stop_details[stop["id"]] = _StopDetails(
+                name=stop.get("nm") or "",
+                lat=stop.get("lat") or 0.0,
+                lon=stop.get("lon") or 0.0,
+            )
 
     def load_agencies(self, f: IO[bytes]) -> None:
         for id, name in json.object_iter(f, "dc.cr"):
@@ -267,9 +277,10 @@ class LoadSchedules(Task):
         return route_id
 
     def get_stop_id(self, db: DBConnection, stop_id: int) -> int:
+        fallback = _StopDetails()
         db.raw_execute(
-            "INSERT OR IGNORE INTO stops (stop_id, name, lat, lon) VALUES (?, ?, 0, 0)",
-            (stop_id, self.stop_names.get(stop_id, "")),
+            "INSERT OR IGNORE INTO stops (stop_id, name, lat, lon) VALUES (?, ?, ?, ?)",
+            (stop_id, *self.stop_details.get(stop_id, fallback)),
         )
         return stop_id
 
