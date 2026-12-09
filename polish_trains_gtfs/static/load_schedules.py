@@ -321,6 +321,12 @@ class LoadSchedules(Task):
         categories = {
             c for s in route.get("st", ()) if (c := get_fallback(s, "dcc", "acc", default=""))
         }
+
+        # XXX: Disregard Retro Niespieszny for international trains, looks like a mistake.
+        #      Example: EC Polonia, arrivals at W-wa Wschodnia are marked as ICN.
+        if any(c in categories for c in ("EC", "EN", "MP")):
+            categories.discard("ICN")
+
         if categories:
             return "/".join(sorted(categories))
         else:
