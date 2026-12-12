@@ -18,7 +18,12 @@ waypoints:
   - "206262" # Warszawa Główna Towarowa GT 81-85
   - "33514" # Warszawa Włochy
 
-  # Warszawa Wschodnia - Otwock
+  # Warszawa - Łowicz: Skierniewice vs Sochaczew
+  - "47001" # Skierniewice
+  - "34603" # Sochaczew
+
+  # Warszawa Wschodnia
+  - "38661" # Warszawa Rembertów
   # Temporarily no trains run via this route
   # - "265314" # Warszawa Wschodnia Towarowa R49
   # - "265315" # Warszawa Wschodnia Towarowa R51
