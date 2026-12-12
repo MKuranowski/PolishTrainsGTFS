@@ -76689,7 +76689,14 @@
   <node id="59099" action="modify" lat="50.32771051662" lon="26.83663840771" version="1"/>
   <node id="59100" action="modify" lat="50.32642284167" lon="26.84616561413" version="1"/>
   <node id="59101" action="modify" lat="50.32206640602" lon="26.87667842388" version="1"/>
-  <node id="59102" action="modify" lat="50.32069637517" lon="26.88586230755" version="1"/>
+  <node id="59102" action="modify" lat="50.32069637517" lon="26.88586230755" version="1">
+    <tag k="country" v="UA"/>
+    <tag k="int_name" v="Slavuta I"/>
+    <tag k="name" v="Славута I"/>
+    <tag k="name:pl" v="Sławuta I"/>
+    <tag k="railway" v="station"/>
+    <tag k="ref" v="125061"/>
+  </node>
   <node id="59103" action="modify" lat="50.3183672321" lon="26.90199847698" version="1"/>
   <node id="59104" action="modify" lat="50.31724372229" lon="26.90663333416" version="1"/>
   <node id="59105" action="modify" lat="50.31576393715" lon="26.91032405376" version="1"/>
@@ -93199,6 +93206,30 @@
   <node id="91768" action="modify" lat="49.78353629036" lon="22.79360532224" version="1"/>
   <node id="91769" action="modify" lat="49.7838341661" lon="22.79406666219" version="1"/>
   <node id="91770" action="modify" lat="49.78396232138" lon="22.79437243402" version="1"/>
+  <node id="91771" action="modify" lat="48.46480305541" lon="34.01355949243" version="1">
+    <tag k="country" v="UA"/>
+    <tag k="int_name" v="Vilnohirsk"/>
+    <tag k="name" v="Вільногірськ"/>
+    <tag k="name:pl" v="Wilnohirśk"/>
+    <tag k="railway" v="station"/>
+    <tag k="ref" v="125851"/>
+  </node>
+  <node id="91772" action="modify" lat="49.85132218572" lon="24.03470585667" version="1">
+    <tag k="country" v="UA"/>
+    <tag k="int_name" v="Lviv-Pidzamche"/>
+    <tag k="name" v="Львів-Підзамче"/>
+    <tag k="name:pl" v="Lwów-Podzamcze"/>
+    <tag k="railway" v="station"/>
+    <tag k="ref" v="125267"/>
+  </node>
+  <node id="91773" action="modify" lat="50.07419653324" lon="25.1408058669" version="1">
+    <tag k="country" v="UA"/>
+    <tag k="int_name" v="Brody"/>
+    <tag k="name" v="Броди"/>
+    <tag k="name:pl" v="Brody"/>
+    <tag k="railway" v="station"/>
+    <tag k="ref" v="125146"/>
+  </node>
   <way id="1" action="modify" version="1">
     <nd ref="15250"/>
     <nd ref="15249"/>
@@ -157373,6 +157404,7 @@
     <nd ref="60415"/>
     <nd ref="60416"/>
     <nd ref="60417"/>
+    <nd ref="91772"/>
     <nd ref="60418"/>
     <nd ref="60419"/>
     <nd ref="60420"/>
@@ -157477,6 +157509,7 @@
     <nd ref="60706"/>
     <nd ref="60707"/>
     <nd ref="60708"/>
+    <nd ref="91773"/>
     <nd ref="60709"/>
     <nd ref="60710"/>
     <nd ref="60711"/>
@@ -159530,6 +159563,7 @@
     <nd ref="62740"/>
     <nd ref="62741"/>
     <nd ref="62742"/>
+    <nd ref="91771"/>
     <nd ref="62743"/>
     <nd ref="62744"/>
     <nd ref="62745"/>
