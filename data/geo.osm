@@ -2188,7 +2188,6 @@
     <tag k="name" v="Kolumna"/>
     <tag k="railway" v="station"/>
     <tag k="ref" v="178639"/>
-    <tag k="ref:2" v="46631"/>
     <tag k="ref:ibnr" v="1205"/>
   </node>
   <node id="366" action="modify" lat="52.04022742893" lon="21.43447900266" version="1">
@@ -34913,6 +34912,7 @@
     <tag k="name" v="Wałowice"/>
     <tag k="railway" v="station"/>
     <tag k="ref" v="28050"/>
+    <tag k="ref:2" v="46631"/>
     <tag k="ref:ibnr" v="7522"/>
   </node>
   <node id="22379" action="modify" lat="51.97849017514" lon="14.72135245264" version="1">
