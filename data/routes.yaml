@@ -429,6 +429,11 @@ agencies:
         long_name: "Tarnów — Kraków Główny — Trzebinia — Oświęcim"
         color: "FBBA21"
       # K?? routes (double digits need to match before single digits, "*K7*" would match "K71")
+      - id: "KML_K32"
+        match: [{short_name: "*K32*"}]
+        short_name: "K32"
+        long_name: "Kraków Główny — Trzebinia — Oświęcim — Czechowice-Dziedzice"
+        color: "69BFAC"
       - id: "KML_K63"
         match: [{short_name: "*K63*"}]
         short_name: "K63"
@@ -445,6 +450,11 @@ agencies:
         long_name: "Jasło — Gorlice — Stróże"
         color: "28235B"
       # K?P routes
+      - id: "KML_K3P"
+        match: [{short_name: "*K3P*"}]
+        short_name: "K3P"
+        long_name: "Katowice — Kraków Główny — Rzeszów (Przyspieszony)"
+        color: "E84D0F"
       - id: "KML_K5P"
         match: [{short_name: "*K5P*"}]
         short_name: "K5P"
@@ -456,16 +466,11 @@ agencies:
         long_name: "Kraków Główny — Tarnów — Nowy Sącz — Krynica-Zdrój (Przyspieszony)"
         color: "008C36"
       # K? routes
-      - id: "KML_K5"
-        match: [{short_name: "*K5*"}]
-        short_name: "K5"
-        long_name: "Kraków Główny — Skawina — Sucha Beskidzka — Zakopane"
-        color: "F29EC4"
-      - id: "KML_K7"
-        match: [{short_name: "*K7*"}]
-        short_name: "K7"
-        long_name: "Kraków Główny — Tarnów — Nowy Sącz — Krynica-Zdrój"
-        color: "008C36"
+      - id: "KML_K3"
+        match: [{short_name: "*K3*"}]
+        short_name: "K3"
+        long_name: "Katowice — Kraków Główny — Rzeszów"
+        color: "E84D0F"
       - id: "KML_M7"
         match: [{short_name: "*M7*"}]
         short_name: "M7"
@@ -790,6 +795,11 @@ agencies:
         short_name: "K33P"
         long_name: "Kraków Główny — Olkusz — Wolbrom (Przyspieszony)"
         color: "951A80"
+      - id: "PR_K51P"
+        match: [{short_name: "*K51P*"}]
+        short_name: "K51P"
+        long_name: "Sucha Beskidzka — Żywiec (Przyspieszony)"
+        color: "673B11"
       - id: "PR_K52P"
         match: [{short_name: "*K52P*"}]
         short_name: "K52P"
@@ -801,16 +811,16 @@ agencies:
         short_name: "K22"
         long_name: "Katowice — Olkusz — Tunel — Kielce"
         color: "95C11F"
-      - id: "PR_K32"
-        match: [{short_name: "*K32*"}]
-        short_name: "K32"
-        long_name: "Kraków Główny — Trzebinia — Oświęcim — Czechowice-Dziedzice"
-        color: "69BFAC"
       - id: "PR_K33"
         match: [{short_name: "*K33*"}]
         short_name: "K33"
         long_name: "Kraków Główny — Olkusz — Wolbrom"
         color: "951A80"
+      - id: "PR_K46"
+        match: [{short_name: "*K46*"}]
+        short_name: "K46"
+        long_name: "Nowy Sącz — Marcinkowice"
+        color: "B3FF72"
       - id: "PR_K51"
         match: [{short_name: "*K51*"}]
         short_name: "K51"
