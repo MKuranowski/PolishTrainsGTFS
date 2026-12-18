@@ -38,6 +38,7 @@ ROMAN_TO_ARABIC = {
 # How to deal with invalid stop_id references for pax stops from KPD.
 # If a stop_id maps to None, that row should be ignored; otherwise its ID should be substituted.
 KPD_STOP_MAP: Mapping[str, str | None] = {
+    "34868": "33506",  # W-wa Zachodnia (peron 9)
     "179212": None,  # Frankfurt (Oder)
     "179221": None,  # Petrovice u Karvine
     "179301": None,  # Mostiska 2
