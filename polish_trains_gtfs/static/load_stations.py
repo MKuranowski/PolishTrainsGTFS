@@ -163,7 +163,8 @@ class LoadStations(Task):
                     display_platform = platform
                     display_track = track
 
-                # Combine platform and track for platform_code
+                # Combine platform and track for stop_id and platform_code as track can be empty
+                stop_id = f"{station.id}_RAIL_{platform}_{track}".rstrip("_")
                 platform_code = (
                     f"{display_platform} t. {display_track}" if display_track else display_platform
                 )
@@ -171,7 +172,7 @@ class LoadStations(Task):
                 # Insert the platform to the database
                 geo_obj = geo_platform or station
                 db_platform = Stop(
-                    id=f"{station.id}_RAIL_{platform}_{track}",
+                    id=stop_id,
                     name=station.name,
                     lat=geo_obj.lat,
                     lon=geo_obj.lon,
