@@ -929,6 +929,10 @@ agencies:
         short_name: "S3"
         long_name: "Warszawa Lotnisko Chopina — Legionowo"
         color: "FFAD01"
+      - id: "SKM_S30"
+        short_name: "S30"
+        long_name: "Warszawa Targówek — Legionowo"
+        color: "FFAD01"
       - id: "SKM_S4"
         match: [{id: "SKM_S4/S40"}]
         short_name: "S4"
