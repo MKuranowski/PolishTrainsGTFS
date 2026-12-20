@@ -37,7 +37,11 @@ Data Caveats
     - The replacement bus between Berlin Hbf and Frankfurt (Oder) (or Rzepin) is inferred from trains starting or ending at Berlin Hbf and running non-stop between those stations.
     - Sometimes, only partial routes are available (ODEG, NEB).
     - Rarely, the agency is also incorrect (NEB trains to/from Kostrzyn are reported as operated by PolRegio).
-
+- `vehicle_classes.txt` implements [GTFS vehicles.txt proposal](https://github.com/MobilityData/gtfs/pull/636), with the following caveats:
+    - The file is renamed, as we don't have specific vehicle data, just attributes. `vehicle_class` is the primary key.
+    - `capacity_wheelchairs` and `capacity_bikes` use -1 to represent "present, but unknown count"
+    - Boolean values use 0-no/1-yes/*empty*-unknown convention.
+    - Fields are subject to change and feedback with disregard for backwards compatibility.
 
 Realtime Caveats
 ----------------
