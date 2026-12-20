@@ -243,9 +243,13 @@ class LoadSchedules(Task):
             vehicle_class = f"PLK_{schedule_id}_{composition_obj['id']}"
             composition = _CompositionDetails.process(composition_obj)
             self.insert_vehicle_class(db, vehicle_class, composition)
+
+            wheelchair_accessible = int(composition.accessible)
+            bikes_allowed = int(composition.bikes != 0)
         else:
             vehicle_class = ""
-            composition = _CompositionDetails()
+            wheelchair_accessible = None
+            bikes_allowed = None
 
         extra_fields = json.dumps(
             {
@@ -264,8 +268,8 @@ class LoadSchedules(Task):
                 route_id,
                 calendar_id,
                 display_number,
-                int(composition.accessible),
-                int(composition.bikes != 0),
+                wheelchair_accessible,
+                bikes_allowed,
                 extra_fields,
             ),
         )
