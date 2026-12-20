@@ -111,6 +111,7 @@ GTFS_HEADERS = {
     "vehicle_classes.txt": (
         "vehicle_class",
         "vehicle_type",
+        "car_count",
         "capacity_wheelchairs",
         "capacity_bikes",
         "bike_notes",
