@@ -153,7 +153,11 @@ class PolishTrainsGTFS(App):
                 "schedules.json": HTTPResource.get(
                     "https://pdp-api.plk-sa.pl/api/v1/schedules/shortened",
                     headers={"X-Api-Key": apikey},
-                    params={"dateFrom": start_date.isoformat(), "dateTo": end_date.isoformat()},
+                    params={
+                        "dateFrom": start_date.isoformat(),
+                        "dateTo": end_date.isoformat(),
+                        "withCompositions": "true",
+                    },
                 ),
                 "geo.osm": LocalResource("data/geo.osm"),
                 "bus_routes.yaml": LocalResource("data/bus_routes.yaml"),
