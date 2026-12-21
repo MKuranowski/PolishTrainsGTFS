@@ -37,11 +37,49 @@ Data Caveats
     - The replacement bus between Berlin Hbf and Frankfurt (Oder) (or Rzepin) is inferred from trains starting or ending at Berlin Hbf and running non-stop between those stations.
     - Sometimes, only partial routes are available (ODEG, NEB).
     - Rarely, the agency is also incorrect (NEB trains to/from Kostrzyn are reported as operated by PolRegio).
-- `vehicle_classes.txt` implements [GTFS vehicles.txt proposal](https://github.com/MobilityData/gtfs/pull/636), with the following caveats:
-    - The file is renamed, as we don't have specific vehicle data, just attributes. `vehicle_class` is the primary key.
-    - `capacity_wheelchairs` and `capacity_bikes` use -1 to represent "present, but unknown count"
-    - Boolean values use 0-no/1-yes/*empty*-unknown convention.
-    - Fields are subject to change and feedback with disregard for backwards compatibility.
+- The feed implements [GTFS-Vehicles](http://bit.ly/gtfs-vehicles), see below for details.
+
+
+<details>
+<summary>GTFS-Vehicles extension</summary>
+
+The produced GTFS implements the [GTFS-Vehicles](http://bit.ly/gtfs-vehicles) extension,
+particularly GTFS-VehicleCategories. The includes the following extra columns and files:
+
+- **trips.txt**
+    - `vehicle_category_id` - optional vehicle category for this trip, reference to vehicle_categories.txt.
+- **vehicle_categories.txt**
+    - `vehicle_category_id` - unique ID of this vehicle category.
+    - `vehicle_type` - short description of the train kind: `EMU`, `DMU`, `Coupled Train` or `Bus`.
+    - `car_count` - number of cars in this train, when available.
+    - `wheelchair_boarding` - whether boarding this vehicle is possible in a wheelchair. 0/empty - unknown, 1 - yes, 2 - no.
+    - `bike_boarding` - whether boarding this vehicle is possible with a bike. Dedicated bike storage space may or may not be provided. 0/empty - unknown, 1 - yes, 2 - no.
+    - `luggage_boarding` - whether boarding this vehicle is possible with significant luggage. 0/empty - unknown, 1 - yes, 2 - no.
+    - `ac_availability` - whether this vehicle has air conditioning, values:
+        - 0/empty - unknown,
+        - 1 - no,
+        - 2 - yes, in the entirety of the vehicle,
+        - 3 - yes, in some cars.
+    - `wifi_availability` - whether this vehicle has wireless internet access, values:
+        - 0/empty - unknown,
+        - 1 - no,
+        - 2 - yes, in the entirety of the vehicle,
+        - 3 - yes, in some cars.
+    - `dining_availability` - whether dining is available in this vehicle, values:
+        - 0/empty - unknown,
+        - 1 - no,
+        - 2 - basic dining available without a dedicated eating space (trolley service),
+        - 3 - buffet available,
+        - 4 - full-service restaurant available.
+    - `has_vending_machines` - whether the vehicle has vending machines with drinks and snacks. 0/empty - unknown, 1 - yes, 2 - no.
+    - `has_couchette` - whether the vehicle has places to lay down. 0/empty - unknown, 1 - yes, 2 - no.
+    - `has_sleeping_rooms` - whether the vehicle has enclosed rooms to lay down and sleep, typically with bedding provided. 0/empty - unknown, 1 - yes, 2 - no.
+    - `has_quiet_zone` - whether the vehicle has a dedicated quiet zone. 0/empty - unknown, 1 - yes, 2 - no.
+    - `has_children_zone` - whether the vehicle has a dedicated zone for children. 0/empty - unknown, 1 - yes, 2 - no.
+    - `has_on_board_ticket_sales` - whether tickets can be bought on board this vehicle. 0/empty - unknown, 1 - yes, 2 - no.
+    - `has_mandatory_seat_reservation` - whether seating reservations must be purchased ahead of time to travel on board this vehicle. 0/empty - unknown, 1 - yes, 2 - no.
+
+</details>
 
 Realtime Caveats
 ----------------

@@ -42,7 +42,8 @@ class _CompositionDetails:
     kind: Literal["", "EMU", "DMU", "Bus"] = ""
     luggage: Literal[0, 1, 2] = 0  # 0 - no, 1 - overhead, 2 - set aside
     on_board_tickets: bool = False
-    food: Literal[0, 1, 4, 5] = 0  # 1 - vending machine, 4 - trolley, 5 - restaurant
+    dining: Literal[1, 2, 4] = 1  # 1 - no, 2 - trolley, 4 - restaurant
+    vending_machines: bool = False
     accessible: bool = False
     first_class: bool = False
     air_conditioning: bool = False
@@ -51,6 +52,8 @@ class _CompositionDetails:
     wifi: bool = False
     couchette: bool = False
     sleeping: bool = False
+    quiet_zone: bool = False
+    children_zone: bool = False
 
     @classmethod
     def process(cls, composition: json.Object | None) -> Self:
@@ -76,7 +79,9 @@ class _CompositionDetails:
             case "BILA" | "BILE":
                 self.on_board_tickets = True
             case "CATE" | "CATE1" | "CATER":
-                self.food = max(self.food, 4)
+                self.dining = max(self.dining, 2)
+            case "CISZA":
+                self.quiet_zone = True
             case "EZT":
                 self.kind = "EMU"
             case "INWA" | "INWA1" | "INWAL" | "INWAW" | "INWR1":
@@ -85,8 +90,10 @@ class _CompositionDetails:
                 self.first_class = True
             case "KLIMA":
                 self.air_conditioning = True
-            case "REST":
-                self.food = max(self.food, 5)
+            case "MIS" | "MIS1":
+                self.children_zone = True
+            case "REST" | "US" | "US1":
+                self.dining = max(self.dining, 4)
             case "REZO":
                 self.mandatory_seat_reservation = True
             case "ROWN1" | "ROWO" | "RWN":
@@ -96,7 +103,7 @@ class _CompositionDetails:
             case "ROWZ":
                 self.bikes = 0
             case "VENDI":
-                self.food = max(self.food, 1)
+                self.vending_machines = True
             case "WIFI" | "WIFI1" | "WIFIB":
                 self.wifi = True
             case "WLES":
@@ -240,20 +247,20 @@ class LoadSchedules(Task):
         plk_name = get_fallback(r, "nm", default="")
 
         if composition_obj := self.pick_composition(r.get("cm", ())):
-            vehicle_class = f"PLK_{schedule_id}_{composition_obj['id']}"
+            vehicle_category = f"PLK_{schedule_id}_{composition_obj['id']}"
             composition = _CompositionDetails.process(composition_obj)
-            self.insert_vehicle_class(db, vehicle_class, composition)
+            self.insert_vehicle_category(db, vehicle_category, composition)
 
             wheelchair_accessible = int(composition.accessible)
             bikes_allowed = int(composition.bikes != 0)
         else:
-            vehicle_class = ""
+            vehicle_category = ""
             wheelchair_accessible = None
             bikes_allowed = None
 
         extra_fields = json.dumps(
             {
-                "vehicle_class": vehicle_class,
+                "vehicle_category_id": vehicle_category,
                 "plk_category_code": route_code,
                 "plk_train_number": plk_number,
                 "plk_train_name": plk_name,
@@ -470,31 +477,31 @@ class LoadSchedules(Task):
             raise ValueError("TODO: Handle trains with changing compositions")
         return best[0]
 
-    def insert_vehicle_class(self, db: DBConnection, id: str, c: _CompositionDetails) -> None:
+    def insert_vehicle_category(self, db: DBConnection, id: str, c: _CompositionDetails) -> None:
         fields = json.dumps(
             {
-                "vehicle_class": id,
+                "vehicle_category_id": id,
                 "vehicle_type": c.kind or "Coupled Train",
                 "car_count": str(c.car_count),
-                "capacity_wheelchairs": "-1" if c.accessible else "0",
-                "capacity_bikes": "-1" if c.bikes else "0",
-                "bike_notes": (
-                    "przewóz rowerów w wagonie nieprzystosowanym do tego" if c.bikes == 1 else ""
-                ),
-                "luggage": str(c.luggage),
-                "air_conditioning": "1" if c.air_conditioning else "0",
-                "wifi": "1" if c.wifi else "0",
-                "food": str(c.food),
-                "on_board_ticket_sales": "1" if c.on_board_tickets else "0",
-                "mandatory_seat_reservation": "1" if c.mandatory_seat_reservation else "0",
-                "couchette": "1" if c.couchette else "0",
-                "sleeping": "1" if c.sleeping else "0",
+                "wheelchair_boarding": "1" if c.accessible else "2",
+                "bike_boarding": "1" if c.bikes else "2",
+                "luggage_boarding": "1" if c.luggage else "2",
+                "ac_availability": "2" if c.air_conditioning else "1",
+                "wifi_availability": "2" if c.wifi else "1",
+                "dining_availability": str(c.dining),
+                "has_vending_machines": "1" if c.vending_machines else "2",
+                "has_couchette": "1" if c.couchette else "2",
+                "has_sleeping_rooms": "1" if c.sleeping else "2",
+                "has_quiet_zone": "1" if c.quiet_zone else "2",
+                "has_children_zone": "1" if c.children_zone else "2",
+                "has_on_board_ticket_sales": "1" if c.on_board_tickets else "2",
+                "has_mandatory_seat_reservation": "1" if c.mandatory_seat_reservation else "2",
             }
         )
 
         db.raw_execute(
             "INSERT INTO extra_table_rows (table_name,fields_json,row_sort_order) VALUES (?,?,?)",
-            ("vehicle_classes.txt", fields, self.vehicle_class_order),
+            ("vehicle_categories.txt", fields, self.vehicle_class_order),
         )
         self.vehicle_class_order += 1
 
