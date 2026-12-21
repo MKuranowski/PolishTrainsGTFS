@@ -38,7 +38,7 @@ class _StopDetails(NamedTuple):
 
 @dataclass
 class _CompositionDetails:
-    car_count: int = 1
+    car_count: int = 0
     kind: Literal["", "EMU", "DMU", "Bus"] = ""
     luggage: Literal[0, 1, 2] = 0  # 0 - no, 1 - overhead, 2 - set aside
     on_board_tickets: bool = False
@@ -482,7 +482,7 @@ class LoadSchedules(Task):
             {
                 "vehicle_category_id": id,
                 "vehicle_type": c.kind or "Coupled Train",
-                "car_count": str(c.car_count),
+                "car_count": str(c.car_count) if c.car_count else "",
                 "wheelchair_boarding": "1" if c.accessible else "2",
                 "bike_boarding": "1" if c.bikes else "2",
                 "luggage_boarding": "1" if c.luggage else "2",
