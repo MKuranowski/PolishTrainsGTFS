@@ -54,7 +54,8 @@ The produced GTFS implements the [GTFS-Vehicles](http://bit.ly/gtfs-vehicles) ex
 - **vehicle_categories.txt**
     - `vehicle_category_id` - unique ID of this vehicle category.
     - `vehicle_type` - short description of the train kind, empty if unknown.
-    - `carriage_count` - number of carriages in this train, when available.
+    - `carriage_count` - number of carriages forming this train, when available.
+    - `carriage_class` - seating classes available in this train or carriage, empty if unknown (or for couchettes and sleeping cars as they mess things up).
     - `wheelchair_boarding` - whether boarding this vehicle is possible in a wheelchair.
     - `bike_boarding` - whether boarding this vehicle is possible with a bike. Dedicated bike storage space may or may not be provided.
     - `luggage_boarding` - whether boarding this vehicle is possible with significant luggage.
