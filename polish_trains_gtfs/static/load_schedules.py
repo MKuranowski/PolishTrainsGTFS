@@ -70,15 +70,15 @@ class _VehicleCategory(NamedTuple):
 class _CompositionDetails:
     kind: str = ""
     luggage: Literal[0, 1, 2] = 0  # 0 - no, 1 - overhead, 2 - set aside
+    dining: Literal[0, 1, 2] = 1  # 0 - no, 1 - trolley, 2 - restaurant
+    bikes: Literal[0, 1, 2] = 0  # 0 - no, 1 - yes, 2 - dedicated racks
     on_board_tickets: bool = False
-    dining: Literal[1, 2, 4] = 1  # 1 - no, 2 - trolley, 4 - restaurant
     vending_machines: bool = False
     accessible: bool = False
     first_class: bool = False
     second_class: bool = False
     air_conditioning: bool = False
     mandatory_seat_reservation: bool = False
-    bikes: Literal[0, 1, 2] = 0  # 0 - no, 1 - yes, 2 - dedicated racks
     wifi: bool = False
     couchette: bool = False
     sleeping: bool = False
@@ -111,16 +111,16 @@ class _CompositionDetails:
             "wheelchair_boarding": "1" if self.accessible else "2",
             "bike_boarding": "1" if self.bikes else "2",
             "luggage_boarding": "1" if self.luggage else "2",
-            "ac_availability": "2" if self.air_conditioning else "1",
-            "wifi_availability": "2" if self.wifi else "1",
-            "dining_availability": str(self.dining),
-            "has_vending_machines": "1" if self.vending_machines else "2",
+            "ac_availability": "1" if self.air_conditioning else "2",
+            "wifi_availability": "1" if self.wifi else "2",
+            "dining_availability": "1" if self.dining else "2",
+            "vending_machine_availability": "1" if self.vending_machines else "2",
+            "quiet_zone_availability": "1" if self.quiet_zone else "2",
+            "child_zone_availability": "1" if self.children_zone else "2",
+            "on_board_ticket_sale_availability": "1" if self.on_board_tickets else "2",
             "has_couchette": "1" if self.couchette else "2",
             "has_sleeping_rooms": "1" if self.sleeping else "2",
-            "has_quiet_zone": "1" if self.quiet_zone else "2",
-            "has_children_zone": "1" if self.children_zone else "2",
-            "has_on_board_ticket_sales": "1" if self.on_board_tickets else "2",
-            "has_mandatory_seat_reservation": "1" if self.mandatory_seat_reservation else "2",
+            "mandatory_seat_reservation": "1" if self.mandatory_seat_reservation else "2",
         }
 
     def on_service(self, service: str) -> None:
@@ -136,7 +136,7 @@ class _CompositionDetails:
             case "BILA" | "BILE":
                 self.on_board_tickets = True
             case "CATE" | "CATE1" | "CATER":
-                self.dining = max(self.dining, 2)
+                self.dining = max(self.dining, 1)
             case "CISZA":
                 self.quiet_zone = True
             case "EZT":
@@ -152,7 +152,7 @@ class _CompositionDetails:
             case "MIS" | "MIS1":
                 self.children_zone = True
             case "REST" | "US" | "US1":
-                self.dining = max(self.dining, 4)
+                self.dining = max(self.dining, 2)
             case "REZO":
                 self.mandatory_seat_reservation = True
             case "ROWN1" | "ROWO" | "RWN":

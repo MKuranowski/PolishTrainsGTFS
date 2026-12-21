@@ -38,6 +38,7 @@ Data Caveats
     - Sometimes, only partial routes are available (ODEG, NEB).
     - Rarely, the agency is also incorrect (NEB trains to/from Kostrzyn are reported as operated by PolRegio).
 - The feed implements [GTFS-Vehicles](http://bit.ly/gtfs-vehicles) (categories and couplings), see below for details.
+    - All availability/boarding/has flags use standard GTFS bool values: 0/empty - unknown, 1 - yes, 2 - no. Even if the crossed out definitions in the GTFS-Vehicles would suggest otherwise.
     - It looks like only PKP Intercity provides carriage compositions (GTFS-VehicleCouplings).
     - Every train seems to have a unique composition per day, so it's unknown what happens if a train's composition changes during a trip, for example due to carriages being switched to different trains.
 
@@ -48,37 +49,25 @@ Data Caveats
 The produced GTFS implements the [GTFS-Vehicles](http://bit.ly/gtfs-vehicles) extension, particularly GTFS-VehicleCategories and GTFS-VehicleCouplings. The includes the following extra columns and files:
 
 - **trips.txt**
+    - *All availability/boarding/has flags use standard GTFS bool values: 0/empty - no, 1 - yes, 2 - no.
     - `vehicle_category_id` - optional vehicle category for this trip, reference to vehicle_categories.txt.
 - **vehicle_categories.txt**
     - `vehicle_category_id` - unique ID of this vehicle category.
     - `vehicle_type` - short description of the train kind, empty if unknown.
     - `carriage_count` - number of carriages in this train, when available.
-    - `wheelchair_boarding` - whether boarding this vehicle is possible in a wheelchair. 0/empty - unknown, 1 - yes, 2 - no.
-    - `bike_boarding` - whether boarding this vehicle is possible with a bike. Dedicated bike storage space may or may not be provided. 0/empty - unknown, 1 - yes, 2 - no.
-    - `luggage_boarding` - whether boarding this vehicle is possible with significant luggage. 0/empty - unknown, 1 - yes, 2 - no.
-    - `ac_availability` - whether this vehicle has air conditioning, values:
-        - 0/empty - unknown,
-        - 1 - no,
-        - 2 - yes, in the entirety of the vehicle,
-        - 3 - yes, in some cars.
-    - `wifi_availability` - whether this vehicle has wireless internet access, values:
-        - 0/empty - unknown,
-        - 1 - no,
-        - 2 - yes, in the entirety of the vehicle,
-        - 3 - yes, in some cars.
-    - `dining_availability` - whether dining is available in this vehicle, values:
-        - 0/empty - unknown,
-        - 1 - no,
-        - 2 - basic dining available without a dedicated eating space (trolley service),
-        - 3 - buffet available,
-        - 4 - full-service restaurant available.
-    - `has_vending_machines` - whether the vehicle has vending machines with drinks and snacks. 0/empty - unknown, 1 - yes, 2 - no.
-    - `has_couchette` - whether the vehicle has places to lay down. 0/empty - unknown, 1 - yes, 2 - no.
-    - `has_sleeping_rooms` - whether the vehicle has enclosed rooms to lay down and sleep, typically with bedding provided. 0/empty - unknown, 1 - yes, 2 - no.
-    - `has_quiet_zone` - whether the vehicle has a dedicated quiet zone. 0/empty - unknown, 1 - yes, 2 - no.
-    - `has_children_zone` - whether the vehicle has a dedicated zone for children. 0/empty - unknown, 1 - yes, 2 - no.
-    - `has_on_board_ticket_sales` - whether tickets can be bought on board this vehicle. 0/empty - unknown, 1 - yes, 2 - no.
-    - `has_mandatory_seat_reservation` - whether seating reservations must be purchased ahead of time to travel on board this vehicle. 0/empty - unknown, 1 - yes, 2 - no.
+    - `wheelchair_boarding` - whether boarding this vehicle is possible in a wheelchair.
+    - `bike_boarding` - whether boarding this vehicle is possible with a bike. Dedicated bike storage space may or may not be provided.
+    - `luggage_boarding` - whether boarding this vehicle is possible with significant luggage.
+    - `ac_availability` - whether this vehicle has air conditioning.
+    - `wifi_availability` - whether this vehicle has wireless internet access.
+    - `dining_availability` - whether dining is available in this vehicle. This may be a dedicated spot on the train, trolley service, or seat delivery. Nevertheless, this usually implies hot meals.
+    - `vending_machine_availability` - whether the vehicle has vending machines with drinks and snacks.
+    - `quiet_zone_availability` - whether the vehicle has a dedicated quiet zone.
+    - `child_zone_availability` - whether the vehicle has a dedicated zone for children.
+    - `on_board_ticket_sale_availability` - whether tickets can be bought on board this vehicle.
+    - `has_couchette` - whether the vehicle has places to lay down.
+    - `has_sleeping_rooms` - whether the vehicle has enclosed rooms to lay down and sleep, typically with bedding provided.
+    - `mandatory_seat_reservation` - whether seating reservations must be purchased ahead of time to travel on board this vehicle.
 - **vehicle_couplings.txt**
     - `parent_id` - `vehicle_category_id` of the parent vehicle category, defining a hierarchy of vehicles. Hierarchy means that parents should be replaced by its children ("this vehicle is actually these vehicles coupled together"). GTFS-Vehicles allows 3 levels of nesting (e.g. train set → EMUs → units), but PolishTrainsGTFS will only ever use up to 2 levels. Thus a parent should have multiple children (unless it's a [loco and a single carriage](https://www.rynek-kolejowy.pl/wiadomosci/podlaskie-gama-pkp-intercity-z-bohunem-polregio-to-jednorazowe-122252.html)). As of now, PolishTrainsGTFS omits locomotives in children vehicles.
     - `child_id` - `vehicle_category_id` of the child vehicle category.
