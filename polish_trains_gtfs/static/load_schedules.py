@@ -28,7 +28,7 @@ CARRIAGE_TYPES = {
     "BAR": "buffet car",
     "COU": "couchette car",
     "INW": "accessible car",
-    "KIN": "movie theatre car",
+    "KIN": "movie theater car",
     "KON": "conductor car",
     "POC": "post car",
     "RES": "restaurant car",
