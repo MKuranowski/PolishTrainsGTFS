@@ -111,7 +111,8 @@ GTFS_HEADERS = {
     "vehicle_categories.txt": (
         "vehicle_category_id",
         "vehicle_type",
-        "car_count",
+        "carriage_count",
+        "carriage_class",
         "wheelchair_boarding",
         "bike_boarding",
         "luggage_boarding",
@@ -126,6 +127,7 @@ GTFS_HEADERS = {
         "has_on_board_ticket_sales",
         "has_mandatory_seat_reservation",
     ),
+    "vehicle_couplings.txt": ("parent_id", "child_id", "child_sequence", "child_label"),
     "shapes.txt": (
         "shape_id",
         "shape_pt_sequence",

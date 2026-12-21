@@ -37,21 +37,22 @@ Data Caveats
     - The replacement bus between Berlin Hbf and Frankfurt (Oder) (or Rzepin) is inferred from trains starting or ending at Berlin Hbf and running non-stop between those stations.
     - Sometimes, only partial routes are available (ODEG, NEB).
     - Rarely, the agency is also incorrect (NEB trains to/from Kostrzyn are reported as operated by PolRegio).
-- The feed implements [GTFS-Vehicles](http://bit.ly/gtfs-vehicles), see below for details.
+- The feed implements [GTFS-Vehicles](http://bit.ly/gtfs-vehicles) (categories and couplings), see below for details.
+    - It looks like only PKP Intercity provides carriage compositions (GTFS-VehicleCouplings).
+    - Every train seems to have a unique composition per day, so it's unknown what happens if a train's composition changes during a trip, for example due to carriages being switched to different trains.
 
 
 <details>
 <summary>GTFS-Vehicles extension</summary>
 
-The produced GTFS implements the [GTFS-Vehicles](http://bit.ly/gtfs-vehicles) extension,
-particularly GTFS-VehicleCategories. The includes the following extra columns and files:
+The produced GTFS implements the [GTFS-Vehicles](http://bit.ly/gtfs-vehicles) extension, particularly GTFS-VehicleCategories and GTFS-VehicleCouplings. The includes the following extra columns and files:
 
 - **trips.txt**
     - `vehicle_category_id` - optional vehicle category for this trip, reference to vehicle_categories.txt.
 - **vehicle_categories.txt**
     - `vehicle_category_id` - unique ID of this vehicle category.
-    - `vehicle_type` - short description of the train kind: `EMU`, `DMU`, `Coupled Train` or `Bus`.
-    - `car_count` - number of cars in this train, when available.
+    - `vehicle_type` - short description of the train kind, empty if unknown.
+    - `carriage_count` - number of carriages in this train, when available.
     - `wheelchair_boarding` - whether boarding this vehicle is possible in a wheelchair. 0/empty - unknown, 1 - yes, 2 - no.
     - `bike_boarding` - whether boarding this vehicle is possible with a bike. Dedicated bike storage space may or may not be provided. 0/empty - unknown, 1 - yes, 2 - no.
     - `luggage_boarding` - whether boarding this vehicle is possible with significant luggage. 0/empty - unknown, 1 - yes, 2 - no.
@@ -78,6 +79,11 @@ particularly GTFS-VehicleCategories. The includes the following extra columns an
     - `has_children_zone` - whether the vehicle has a dedicated zone for children. 0/empty - unknown, 1 - yes, 2 - no.
     - `has_on_board_ticket_sales` - whether tickets can be bought on board this vehicle. 0/empty - unknown, 1 - yes, 2 - no.
     - `has_mandatory_seat_reservation` - whether seating reservations must be purchased ahead of time to travel on board this vehicle. 0/empty - unknown, 1 - yes, 2 - no.
+- **vehicle_couplings.txt**
+    - `parent_id` - `vehicle_category_id` of the parent vehicle category, defining a hierarchy of vehicles. Hierarchy means that parents should be replaced by its children ("this vehicle is actually these vehicles coupled together"). GTFS-Vehicles allows 3 levels of nesting (e.g. train set → EMUs → units), but PolishTrainsGTFS will only ever use up to 2 levels. Thus a parent should have multiple children (unless it's a [loco and a single carriage](https://www.rynek-kolejowy.pl/wiadomosci/podlaskie-gama-pkp-intercity-z-bohunem-polregio-to-jednorazowe-122252.html)). As of now, PolishTrainsGTFS omits locomotives in children vehicles.
+    - `child_id` - `vehicle_category_id` of the child vehicle category.
+    - `child_sequence` - location of this vehicle in respect to other child vehicles composing the parent vehicle, non-negative integer.
+    - `child_label` - user-facing carriage number, short text.
 
 </details>
 
