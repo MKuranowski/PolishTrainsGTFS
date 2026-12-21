@@ -351,7 +351,7 @@ class LoadSchedules(Task):
         id = f"PLK_{schedule_id}_{composition['id']}"
         carriages = cast(list[json.Object], composition.get("wg", []))
         attrs = _CompositionDetails.process(composition)
-        if not attrs.kind:
+        if not attrs.kind and carriages:
             attrs.kind = "coupled train"
         fields = attrs.to_gtfs()
         fields["carriage_count"] = str(len(carriages)) if carriages else ""
