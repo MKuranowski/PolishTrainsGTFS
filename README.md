@@ -38,9 +38,9 @@ Data Caveats
     - Sometimes, only partial routes are available (ODEG, NEB).
     - Rarely, the agency is also incorrect (NEB trains to/from Kostrzyn are reported as operated by PolRegio).
 - The feed implements [GTFS-Vehicles](http://bit.ly/gtfs-vehicles) (categories and couplings), see below for details.
-    - All availability/boarding/has flags use standard GTFS bool values: 0/empty - unknown, 1 - yes, 2 - no. Even if the crossed out definitions in the GTFS-Vehicles would suggest otherwise.
+    - All availability/boarding/has flags use standard GTFS bool values: 0/empty - unknown, 1 - yes, 2 - no. Even if the crossed out definitions in the GTFS-Vehicles doc would suggest otherwise.
     - It looks like only PKP Intercity provides carriage compositions (GTFS-VehicleCouplings).
-    - Every train seems to have a unique composition per day, so it's unknown what happens if a train's composition changes during a trip, for example due to carriages being switched to different trains.
+    - Every train seems to have a unique composition per day. It's unknown what happens if a train's composition changes during a trip, for example due to carriages transfers.
     - `vehicle_amenities.txt` and `vehicle_category_amenities.txt` are for [Google Transit compatibility](https://developers.google.com/transit/gtfs/reference#google_transit-supported_extensions_in_static_feeds) and only contain a subset of information from `vehicle_categories.txt`. Those amenity files should not be consumed unless necessary.
 
 
@@ -50,9 +50,9 @@ Data Caveats
 The produced GTFS implements the [GTFS-Vehicles](http://bit.ly/gtfs-vehicles) extension, particularly GTFS-VehicleCategories and GTFS-VehicleCouplings. The includes the following extra columns and files:
 
 - **trips.txt**
-    - *All availability/boarding/has flags use standard GTFS bool values: 0/empty - no, 1 - yes, 2 - no.
     - `vehicle_category_id` - optional vehicle category for this trip, reference to vehicle_categories.txt.
 - **vehicle_categories.txt**
+    - *All availability/boarding/has flags use standard GTFS bool values: 0/empty - no, 1 - yes, 2 - no.*
     - `vehicle_category_id` - unique ID of this vehicle category.
     - `vehicle_type` - short description of the train kind, empty if unknown.
     - `carriage_count` - number of carriages forming this train, when available.
@@ -82,10 +82,10 @@ The produced GTFS implements the [GTFS-Vehicles](http://bit.ly/gtfs-vehicles) ex
     - `wifi_availability` - see above.
     - `seat_type` - 0: upright seat (may or may not recline), 1 - fixed bed.
     - `service_class` - 2: second class, 1: first class.
-    - `service_class_code` - short class description if simply using the `service_class` field would be misleading.
+    - `service_class_code` - short class description if using `service_class` would be misleading.
 - **vehicle_category_amenities.txt**
     - Generated for Google Transit compatibility, should not be consumed.
-    - `vehicle_category_id` - identifies the vehicle category. A vehicle may have multiple (disjoint) amenities, representing various classes of service.
+    - `vehicle_category_id` - identifies the vehicle category. A vehicle may have multiple (disjoint) amenities, representing various classes of service. Entries are only generated for primary/parent (directly referenced by trips.txt) categories, as Google Transit does not support vehicle couplings.
     - `vehicle_amenity_id` - identifies the set of amenities available to passengers.
 
 </details>
