@@ -355,6 +355,7 @@ class LoadSchedules(Task):
             attrs.kind = "coupled train"
         fields = attrs.to_gtfs()
         fields["carriage_count"] = str(len(carriages)) if carriages else ""
+        fields["carriage_class"] = attrs.describe_class()
         fields["vehicle_category_id"] = id
         self.insert_vehicle_category(db, fields)
 

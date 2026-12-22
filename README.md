@@ -41,6 +41,7 @@ Data Caveats
     - All availability/boarding/has flags use standard GTFS bool values: 0/empty - unknown, 1 - yes, 2 - no. Even if the crossed out definitions in the GTFS-Vehicles would suggest otherwise.
     - It looks like only PKP Intercity provides carriage compositions (GTFS-VehicleCouplings).
     - Every train seems to have a unique composition per day, so it's unknown what happens if a train's composition changes during a trip, for example due to carriages being switched to different trains.
+    - `vehicle_amenities.txt` and `vehicle_category_amenities.txt` are for [Google Transit compatibility](https://developers.google.com/transit/gtfs/reference#google_transit-supported_extensions_in_static_feeds) and only contain a subset of information from `vehicle_categories.txt`. Those amenity files should not be consumed unless necessary.
 
 
 <details>
@@ -74,6 +75,18 @@ The produced GTFS implements the [GTFS-Vehicles](http://bit.ly/gtfs-vehicles) ex
     - `child_id` - `vehicle_category_id` of the child vehicle category.
     - `child_sequence` - location of this vehicle in respect to other child vehicles composing the parent vehicle, non-negative integer.
     - `child_label` - user-facing carriage number, short text.
+- **vehicle_amenities.txt**
+    - Generated for Google Transit compatibility, should not be consumed.
+    - `vehicle_amenity_id` - ID identifying this set of amenities.
+    - `ac_availability` - see above.
+    - `wifi_availability` - see above.
+    - `seat_type` - 0: upright seat (may or may not recline), 1 - fixed bed.
+    - `service_class` - 2: second class, 1: first class.
+    - `service_class_code` - short class description if simply using the `service_class` field would be misleading.
+- **vehicle_category_amenities.txt**
+    - Generated for Google Transit compatibility, should not be consumed.
+    - `vehicle_category_id` - identifies the vehicle category. A vehicle may have multiple (disjoint) amenities, representing various classes of service.
+    - `vehicle_amenity_id` - identifies the set of amenities available to passengers.
 
 </details>
 

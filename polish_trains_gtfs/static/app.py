@@ -17,6 +17,7 @@ from .extract_routes import ExtractRoutes
 from .fix_berlin_bus_replacement import FixBerlinBusReplacement
 from .fix_time_travel import FixTimeTravel
 from .generate_shapes import GenerateBusShapes, GenerateShapes
+from .generate_vehicle_amenities import GenerateVehicleAmenities
 from .load_bus_stops import LoadBusStops
 from .load_schedules import LoadSchedules
 from .load_stations import LoadStations
@@ -128,6 +129,15 @@ GTFS_HEADERS = {
         "mandatory_seat_reservation",
     ),
     "vehicle_couplings.txt": ("parent_id", "child_id", "child_sequence", "child_label"),
+    "vehicle_amenities.txt": (
+        "vehicle_amenity_id",
+        "ac_availability",
+        "wifi_availability",
+        "seat_type",
+        "service_class",
+        "service_class_code",
+    ),
+    "vehicle_category_amenities.txt": ("vehicle_category_id", "vehicle_amenity_id"),
     "shapes.txt": (
         "shape_id",
         "shape_pt_sequence",
@@ -295,6 +305,7 @@ class PolishTrainsGTFS(App):
                     ),
                     task_name="SetNoPickupAtLastStops",
                 ),
+                GenerateVehicleAmenities(),
                 SaveGTFS(GTFS_HEADERS, args.output, ensure_order=True),
             ],
         )
