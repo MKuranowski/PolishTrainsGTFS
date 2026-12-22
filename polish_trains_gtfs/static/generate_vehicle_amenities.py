@@ -3,18 +3,22 @@
 
 from collections.abc import Container, Generator
 from enum import Enum
-from typing import Literal, NamedTuple, cast
+from typing import Literal, NamedTuple, Self, cast
 
 from impuls import DBConnection, Task, TaskRuntime
+
+from .util import json
+
+GTFSBool = Literal["", "0", "1", "2"]
 
 
 class _Category(NamedTuple):
     id: str
     class_: str
-    ac_availability: str
-    wifi_availability: str
-    has_couchette: str
-    has_sleeping_rooms: str
+    ac_availability: GTFSBool
+    wifi_availability: GTFSBool
+    has_couchette: GTFSBool
+    has_sleeping_rooms: GTFSBool
 
 
 class _GoogleSeatingArrangement(NamedTuple):
@@ -54,6 +58,35 @@ class _SeatingArrangement(Enum):
                 raise RuntimeError(f"_SeatingArrangement.to_google: unhandled {self}")
 
 
+class _Amenity(NamedTuple):
+    seating: _SeatingArrangement
+    ac_availability: GTFSBool
+    wifi_availability: GTFSBool
+
+    @classmethod
+    def combine(cls, c: _Category, s: _SeatingArrangement) -> Self:
+        return cls(s, c.ac_availability, c.wifi_availability)
+
+    @classmethod
+    def of(cls, c: _Category) -> Generator[Self]:
+        for s in _SeatingArrangement.of(c):
+            yield cls.combine(c, s)
+
+    def get_id(self) -> str:
+        return f"{self.seating.value}{self.ac_availability}{self.wifi_availability}"
+
+    def to_gtfs(self) -> dict[str, str]:
+        seat, class_, class_code = self.seating.to_google()
+        return {
+            "vehicle_amenity_id": self.get_id(),
+            "ac_availability": self.ac_availability,
+            "wifi_availability": self.wifi_availability,
+            "seat_type": seat,
+            "service_class": class_,
+            "service_class_code": class_code,
+        }
+
+
 class GenerateVehicleAmenities(Task):
     """Generates vehicle_amenities.txt and vehicle_category_amenities.txt specifically
     for Google Transit. See https://developers.google.com/transit/gtfs/reference#google_transit-supported_extensions_in_static_feeds.
@@ -68,10 +101,14 @@ class GenerateVehicleAmenities(Task):
 
     def __init__(self) -> None:
         super().__init__()
-        self.order = 0
+        self.inserted_amenities = set[str]()
+        self.amenity_order = 0
+        self.cross_order = 0
 
     def clear(self) -> None:
-        self.order = 0
+        self.inserted_amenities.clear()
+        self.amenity_order = 0
+        self.cross_order = 0
 
     def execute(self, r: TaskRuntime) -> None:
         self.clear()
@@ -100,41 +137,30 @@ class GenerateVehicleAmenities(Task):
                 json_extract(fields_json, '$.has_sleeping_rooms')
             FROM extra_table_rows
             WHERE table_name = 'vehicle_categories.txt'
+            ORDER BY row_sort_order
         """) as q:
             return [_Category(*row) for row in q if row[0] not in ignored_ids]  # type: ignore
 
     def insert_amenities(self, db: DBConnection, category: _Category) -> None:
-        for seating in _SeatingArrangement.of(category):
-            self.insert_amenity(db, category, seating)
+        for amenity in _Amenity.of(category):
+            self.insert_amenity(db, category.id, amenity)
 
-    def insert_amenity(
-        self,
-        db: DBConnection,
-        category: _Category,
-        seating: _SeatingArrangement,
-    ) -> None:
-        id = f"{category.id}_{seating.value}"
-        db.raw_execute(
-            "INSERT INTO extra_table_rows (table_name, row_sort_order, fields_json) VALUES "
-            "('vehicle_amenities.txt', ?, json_object("
-            "  'vehicle_amenity_id', ?,"
-            "  'ac_availability', ?,"
-            "  'wifi_availability', ?,"
-            "  'seat_type', ?,"
-            "  'service_class', ?,"
-            "  'service_class_code', ?))",
-            (
-                self.order,
-                id,
-                category.ac_availability,
-                category.wifi_availability,
-                *seating.to_google(),
-            ),
-        )
+    def insert_amenity(self, db: DBConnection, category_id: str, amenity: _Amenity) -> None:
+        amenity_id = amenity.get_id()
+
+        if amenity_id not in self.inserted_amenities:
+            db.raw_execute(
+                "INSERT INTO extra_table_rows (table_name, row_sort_order, fields_json) "
+                "VALUES ('vehicle_amenities.txt', ?, ?)",
+                (self.amenity_order, json.dumps(amenity.to_gtfs())),
+            )
+            self.amenity_order += 1
+            self.inserted_amenities.add(amenity_id)
+
         db.raw_execute(
             "INSERT INTO extra_table_rows (table_name, row_sort_order, fields_json) VALUES "
             "('vehicle_category_amenities.txt', ?, json_object('vehicle_category_id', ?,"
             "                                                  'vehicle_amenity_id', ?))",
-            (self.order, category.id, id),
+            (self.cross_order, category_id, amenity_id),
         )
-        self.order += 1
+        self.cross_order += 1
