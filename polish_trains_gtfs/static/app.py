@@ -17,6 +17,7 @@ from .extract_routes import ExtractRoutes
 from .fix_berlin_bus_replacement import FixBerlinBusReplacement
 from .fix_time_travel import FixTimeTravel
 from .generate_shapes import GenerateBusShapes, GenerateShapes
+from .generate_vehicle_amenities import GenerateVehicleAmenities
 from .load_bus_stops import LoadBusStops
 from .load_schedules import LoadSchedules
 from .load_stations import LoadStations
@@ -101,10 +102,42 @@ GTFS_HEADERS = {
         "shape_id",
         "trip_short_name",
         "trip_headsign",
+        "wheelchair_accessible",
+        "bikes_allowed",
+        "vehicle_category_id",
         "plk_category_code",
         "plk_train_number",
         "plk_train_name",
     ),
+    "vehicle_categories.txt": (
+        "vehicle_category_id",
+        "vehicle_type",
+        "carriage_count",
+        "carriage_class",
+        "wheelchair_boarding",
+        "bike_boarding",
+        "luggage_boarding",
+        "ac_availability",
+        "wifi_availability",
+        "dining_availability",
+        "vending_machine_availability",
+        "quiet_zone_availability",
+        "child_zone_availability",
+        "on_board_ticket_sale_availability",
+        "has_couchette",
+        "has_sleeping_rooms",
+        "mandatory_seat_reservation",
+    ),
+    "vehicle_couplings.txt": ("parent_id", "child_id", "child_sequence", "child_label"),
+    "vehicle_amenities.txt": (
+        "vehicle_amenity_id",
+        "ac_availability",
+        "wifi_availability",
+        "seat_type",
+        "service_class",
+        "service_class_code",
+    ),
+    "vehicle_category_amenities.txt": ("vehicle_category_id", "vehicle_amenity_id"),
     "shapes.txt": (
         "shape_id",
         "shape_pt_sequence",
@@ -153,7 +186,11 @@ class PolishTrainsGTFS(App):
                 "schedules.json": HTTPResource.get(
                     "https://pdp-api.plk-sa.pl/api/v1/schedules/shortened",
                     headers={"X-Api-Key": apikey},
-                    params={"dateFrom": start_date.isoformat(), "dateTo": end_date.isoformat()},
+                    params={
+                        "dateFrom": start_date.isoformat(),
+                        "dateTo": end_date.isoformat(),
+                        "withCompositions": "true",
+                    },
                 ),
                 "geo.osm": LocalResource("data/geo.osm"),
                 "bus_routes.yaml": LocalResource("data/bus_routes.yaml"),
@@ -268,6 +305,7 @@ class PolishTrainsGTFS(App):
                     ),
                     task_name="SetNoPickupAtLastStops",
                 ),
+                GenerateVehicleAmenities(),
                 SaveGTFS(GTFS_HEADERS, args.output, ensure_order=True),
             ],
         )

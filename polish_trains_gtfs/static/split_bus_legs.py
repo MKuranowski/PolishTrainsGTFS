@@ -6,8 +6,9 @@ from copy import copy
 from typing import Any, NotRequired, TypedDict
 
 from impuls import TaskRuntime
+from impuls.db import DBConnection
 from impuls.errors import DataError
-from impuls.model import Route, StopTime
+from impuls.model import Route, StopTime, Trip
 from impuls.tasks import SplitTripLegs
 from impuls.tools.color import text_color_for
 
@@ -32,6 +33,14 @@ class SplitBusLegs(SplitTripLegs):
     def execute(self, r: TaskRuntime) -> None:
         self.curated_routes = r.resources[self.r].yaml()["routes"]
         super().execute(r)
+
+    def update_trip(self, trip: Trip, data: Any, db: DBConnection) -> None:
+        super().update_trip(trip, data, db)
+
+        if data:
+            trip.wheelchair_accessible = None
+            trip.bikes_allowed = None
+            trip.set_extra_field("vehicle_category_id", "")
 
     def update_bus_replacement_route(self, route: Route) -> None:
         route.type = Route.Type.BUS

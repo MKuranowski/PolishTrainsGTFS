@@ -37,7 +37,58 @@ Data Caveats
     - The replacement bus between Berlin Hbf and Frankfurt (Oder) (or Rzepin) is inferred from trains starting or ending at Berlin Hbf and running non-stop between those stations.
     - Sometimes, only partial routes are available (ODEG, NEB).
     - Rarely, the agency is also incorrect (NEB trains to/from Kostrzyn are reported as operated by PolRegio).
+- The feed implements [GTFS-Vehicles](http://bit.ly/gtfs-vehicles) (categories and couplings), see below for details.
+    - All availability/boarding/has flags use standard GTFS bool values: 0/empty - unknown, 1 - yes, 2 - no. Even if the crossed out definitions in the GTFS-Vehicles doc would suggest otherwise.
+    - It looks like only PKP Intercity provides carriage compositions (GTFS-VehicleCouplings).
+    - Every train seems to have a unique composition per day. It's unknown what happens if a train's composition changes during a trip, for example due to carriages transfers.
+    - `vehicle_amenities.txt` and `vehicle_category_amenities.txt` are for [Google Transit compatibility](https://developers.google.com/transit/gtfs/reference#google_transit-supported_extensions_in_static_feeds) and only contain a subset of information from `vehicle_categories.txt`. Those amenity files should not be consumed unless necessary.
 
+
+<details>
+<summary>GTFS-Vehicles extension</summary>
+
+The produced GTFS implements the [GTFS-Vehicles](http://bit.ly/gtfs-vehicles) extension, particularly GTFS-VehicleCategories and GTFS-VehicleCouplings. The includes the following extra columns and files:
+
+- **trips.txt**
+    - `vehicle_category_id` - optional vehicle category for this trip, reference to vehicle_categories.txt.
+- **vehicle_categories.txt**
+    - *All availability/boarding/has flags use standard GTFS bool values: 0/empty - no, 1 - yes, 2 - no.*
+    - `vehicle_category_id` - unique ID of this vehicle category.
+    - `vehicle_type` - short description of the train kind, empty if unknown.
+    - `carriage_count` - number of carriages forming this train, when available.
+    - `carriage_class` - seating classes available in this train or carriage, empty if unknown (or for couchettes and sleeping cars as they mess things up).
+    - `wheelchair_boarding` - whether boarding this vehicle is possible in a wheelchair.
+    - `bike_boarding` - whether boarding this vehicle is possible with a bike. Dedicated bike storage space may or may not be provided.
+    - `luggage_boarding` - whether boarding this vehicle is possible with significant luggage.
+    - `ac_availability` - whether this vehicle has air conditioning.
+    - `wifi_availability` - whether this vehicle has wireless internet access.
+    - `dining_availability` - whether dining is available in this vehicle. This may be a dedicated spot on the train, trolley service, or seat delivery. Nevertheless, this usually implies hot meals.
+    - `vending_machine_availability` - whether the vehicle has vending machines with drinks and snacks.
+    - `quiet_zone_availability` - whether the vehicle has a dedicated quiet zone.
+    - `child_zone_availability` - whether the vehicle has a dedicated zone for children.
+    - `on_board_ticket_sale_availability` - whether tickets can be bought on board this vehicle.
+    - `has_couchette` - whether the vehicle has places to lay down.
+    - `has_sleeping_rooms` - whether the vehicle has enclosed rooms to lay down and sleep, typically with bedding provided.
+    - `mandatory_seat_reservation` - whether seating reservations must be purchased ahead of time to travel on board this vehicle.
+- **vehicle_couplings.txt**
+    - `parent_id` - `vehicle_category_id` of the parent vehicle category, defining a hierarchy of vehicles. Hierarchy means that parents should be replaced by its children ("this vehicle is actually these vehicles coupled together"). GTFS-Vehicles allows 3 levels of nesting (e.g. train set → EMUs → units), but PolishTrainsGTFS will only ever use up to 2 levels. Thus a parent should have multiple children (unless it's a [loco and a single carriage](https://www.rynek-kolejowy.pl/wiadomosci/podlaskie-gama-pkp-intercity-z-bohunem-polregio-to-jednorazowe-122252.html)). As of now, PolishTrainsGTFS omits locomotives in children vehicles.
+    - `child_id` - `vehicle_category_id` of the child vehicle category.
+    - `child_sequence` - location of this vehicle in respect to other child vehicles composing the parent vehicle, non-negative integer.
+    - `child_label` - user-facing carriage number, short text.
+- **vehicle_amenities.txt**
+    - Generated for Google Transit compatibility, should not be consumed.
+    - `vehicle_amenity_id` - ID identifying this set of amenities.
+    - `ac_availability` - see above.
+    - `wifi_availability` - see above.
+    - `seat_type` - 0: upright seat (may or may not recline), 1 - fixed bed.
+    - `service_class` - 2: second class, 1: first class.
+    - `service_class_code` - short class description if using `service_class` would be misleading.
+- **vehicle_category_amenities.txt**
+    - Generated for Google Transit compatibility, should not be consumed.
+    - `vehicle_category_id` - identifies the vehicle category. A vehicle may have multiple (disjoint) amenities, representing various classes of service. Entries are only generated for primary/parent (directly referenced by trips.txt) categories, as Google Transit does not support vehicle couplings.
+    - `vehicle_amenity_id` - identifies the set of amenities available to passengers.
+
+</details>
 
 Realtime Caveats
 ----------------

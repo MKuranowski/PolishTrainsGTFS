@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2025-2026 Mikołaj Kuranowski
 # SPDX-License-Identifier: MIT
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from operator import itemgetter
-from typing import IO, NamedTuple, cast
+from typing import IO, Literal, NamedTuple, Self, cast
 from zoneinfo import ZoneInfo
 
 from impuls import DBConnection, Task, TaskRuntime
@@ -22,6 +23,30 @@ AGENCY_ID_NORMALIZER = {
     "RCC PL": "RCC",
 }
 
+CARRIAGE_TYPES = {
+    "BAG": "luggage car",
+    "BAR": "buffet car",
+    "COU": "couchette car",
+    "INW": "accessible car",
+    "KIN": "movie theater car",
+    "KON": "conductor car",
+    "POC": "post car",
+    "RES": "restaurant car",
+    "ROW": "bike storage car",
+    "SAL": "lounge car",
+    "SYP": "sleeping car",
+    "WAG": "passenger car",
+}
+
+CARRIAGES_WITH_CLASSES = frozenset(
+    {
+        "couchette car",
+        "accessible car",
+        "sleeping car",
+        "passenger car",
+    }
+)
+
 MINUTE = 60
 HOUR = 60 * MINUTE
 DAY = 24 * HOUR
@@ -35,16 +60,142 @@ class _StopDetails(NamedTuple):
     lon: float = 0.0
 
 
+class _VehicleCategory(NamedTuple):
+    id: str = ""
+    wheelchairs: bool | None = None
+    bikes: bool | None = None
+
+
+@dataclass
+class _CompositionDetails:
+    kind: str = ""
+    luggage: Literal[0, 1, 2] = 0  # 0 - no, 1 - overhead, 2 - set aside
+    dining: Literal[0, 1, 2] = 1  # 0 - no, 1 - trolley, 2 - restaurant
+    bikes: Literal[0, 1, 2] = 0  # 0 - no, 1 - yes, 2 - dedicated racks
+    on_board_tickets: bool = False
+    vending_machines: bool = False
+    accessible: bool = False
+    first_class: bool = False
+    second_class: bool = False
+    air_conditioning: bool = False
+    mandatory_seat_reservation: bool = False
+    wifi: bool = False
+    couchette: bool = False
+    sleeping: bool = False
+    quiet_zone: bool = False
+    children_zone: bool = False
+
+    @classmethod
+    def process(cls, composition: json.Object | None) -> Self:
+        composition = composition or {}
+
+        self = cls()
+        if typ := composition.get("tc"):
+            self.kind = CARRIAGE_TYPES[typ]
+        for service in composition.get("sv", ()):
+            self.on_service(service)
+        return self
+
+    def describe_class(self) -> str:
+        if self.first_class and self.second_class:
+            return "1/2"
+        elif self.first_class:
+            return "1"
+        elif self.second_class:
+            return "2"
+        return ""
+
+    def to_gtfs(self) -> dict[str, str]:
+        return {
+            "vehicle_type": self.kind,
+            "wheelchair_boarding": "1" if self.accessible else "2",
+            "bike_boarding": "1" if self.bikes else "2",
+            "luggage_boarding": "1" if self.luggage else "2",
+            "ac_availability": "1" if self.air_conditioning else "2",
+            "wifi_availability": "1" if self.wifi else "2",
+            "dining_availability": "1" if self.dining else "2",
+            "vending_machine_availability": "1" if self.vending_machines else "2",
+            "quiet_zone_availability": "1" if self.quiet_zone else "2",
+            "child_zone_availability": "1" if self.children_zone else "2",
+            "on_board_ticket_sale_availability": "1" if self.on_board_tickets else "2",
+            "has_couchette": "1" if self.couchette else "2",
+            "has_sleeping_rooms": "1" if self.sleeping else "2",
+            "mandatory_seat_reservation": "1" if self.mandatory_seat_reservation else "2",
+        }
+
+    def on_service(self, service: str) -> None:
+        match service:
+            case "ASZ":
+                self.kind = self.kind or "DMU"
+            case "AZAST" | "BUS":
+                self.kind = self.kind or "bus"
+            case "BAG":
+                self.luggage = max(self.luggage, 1)
+            case "BAGD":
+                self.luggage = max(self.luggage, 2)
+            case "BILA" | "BILE":
+                self.on_board_tickets = True
+            case "CATE" | "CATE1" | "CATER":
+                self.dining = max(self.dining, 1)
+            case "CISZA":
+                self.quiet_zone = True
+            case "EZT":
+                self.kind = self.kind or "EMU"
+            case "INWA" | "INWA1" | "INWAL" | "INWAW" | "INWR1":
+                self.accessible = True
+            case "K1WAG" | "KWAG":
+                self.first_class = True
+            case "K2WAG" | "KWAG2" | "KWO2":
+                self.second_class = True
+            case "KLIMA":
+                self.air_conditioning = True
+            case "MIS" | "MIS1":
+                self.children_zone = True
+            case "REST" | "US" | "US1":
+                self.dining = max(self.dining, 2)
+            case "REZO":
+                self.mandatory_seat_reservation = True
+            case "ROWN1" | "ROWO" | "RWN":
+                self.bikes = max(self.bikes, 1)
+            case "ROWT" | "ROWT1":
+                self.bikes = max(self.bikes, 2)
+            case "ROWZ":
+                self.bikes = 0
+            case "VENDI":
+                self.vending_machines = True
+            case "WIFI" | "WIFI1" | "WIFIB":
+                self.wifi = True
+            case "WLES":
+                self.couchette = True
+                self.sleeping = True
+            case "WLEZ":
+                self.couchette = True
+            case "WLEZ1" | "WLEZ2":
+                self.couchette = True
+                self.accessible = True
+            case "WSYP":
+                self.sleeping = True
+            case "WSYP1" | "WSYP2":
+                self.sleeping = True
+                self.accessible = True
+            case _:
+                pass
+
+
 class LoadSchedules(Task):
     def __init__(self, r: str = "schedules.json") -> None:
         super().__init__()
         self.r = r
 
+        self.start_date = Date(1, 1, 1)
+        self.end_date = Date(1, 1, 1)
         self.calendars = CalendarGenerator("PLK_")
         self.agency_names = dict[str, str]()
         self.route_names = dict[str, str]()
         self.stop_details = dict[int, _StopDetails]()
         self.used_trip_ids = set[str]()
+        self.vehicle_categories_order = 0
+        self.vehicle_couplings_order = 0
 
     def clear(self) -> None:
         self.calendars.clear()
@@ -52,6 +203,8 @@ class LoadSchedules(Task):
         self.route_names.clear()
         self.stop_details.clear()
         self.used_trip_ids.clear()
+        self.vehicle_categories_order = 0
+        self.vehicle_couplings_order = 0
 
     def execute(self, r: TaskRuntime) -> None:
         self.clear()
@@ -90,8 +243,8 @@ class LoadSchedules(Task):
 
         # Shift start_date by one, as the very first day will be missing night trains
         # starting two days ago. This means, that only start_date+1 has full schedules available.
-        start_date, end_date = self.load_feed_dates(f)
-        start_date = start_date.add_days(1)
+        self.start_date, self.end_date = self.load_feed_dates(f)
+        self.start_date = self.start_date.add_days(1)
 
         db.create(
             FeedInfo(
@@ -99,8 +252,8 @@ class LoadSchedules(Task):
                 publisher_url="https://mkuran.pl/gtfs",
                 lang="pl",
                 version=timestamp.isoformat(),
-                start_date=start_date,
-                end_date=end_date,
+                start_date=self.start_date,
+                end_date=self.end_date,
             )
         )
 
@@ -154,8 +307,12 @@ class LoadSchedules(Task):
         display_number = get_fallback(r, "idn", "ian", default=plk_number)
         plk_name = get_fallback(r, "nm", default="")
 
+        composition = self.pick_composition(r.get("cm", ()))
+        category_id, wheelchairs, bikes = self.process_composition(db, schedule_id, composition)
+
         extra_fields = json.dumps(
             {
+                "vehicle_category_id": category_id,
                 "plk_category_code": route_code,
                 "plk_train_number": plk_number,
                 "plk_train_name": plk_name,
@@ -163,15 +320,58 @@ class LoadSchedules(Task):
         )
 
         db.raw_execute(
-            "INSERT INTO trips (trip_id, route_id, calendar_id, short_name, extra_fields_json) "
-            "VALUES (?, ?, ?, ?, ?)",
-            (trip_id, route_id, calendar_id, display_number, extra_fields),
+            "INSERT INTO trips (trip_id, route_id, calendar_id, short_name, wheelchair_accessible,"
+            "bikes_allowed, extra_fields_json) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (
+                trip_id,
+                route_id,
+                calendar_id,
+                display_number,
+                wheelchairs,
+                bikes,
+                extra_fields,
+            ),
         )
 
         route_stations = cast(list[json.Object], r.get("st", []))
         route_stations.sort(key=itemgetter("ord"))
         for i, route_station in enumerate(route_stations):
             self.process_route_stop(db, trip_id, i, route_station)
+
+    def process_composition(
+        self,
+        db: DBConnection,
+        schedule_id: str,
+        composition: json.Object | None,
+    ) -> _VehicleCategory:
+        if not composition:
+            return _VehicleCategory()
+
+        # Process the parent composition
+        id = f"PLK_{schedule_id}_{composition['id']}"
+        carriages = cast(list[json.Object], composition.get("wg", []))
+        attrs = _CompositionDetails.process(composition)
+        if not attrs.kind and carriages:
+            attrs.kind = "coupled train"
+        fields = attrs.to_gtfs()
+        fields["carriage_count"] = str(len(carriages)) if carriages else ""
+        fields["carriage_class"] = attrs.describe_class()
+        fields["vehicle_category_id"] = id
+        self.insert_vehicle_category(db, fields)
+
+        # Process child compositions
+        carriages.sort(key=itemgetter("ord"))
+        for idx, carriage in enumerate(carriages):
+            child_id = f"{id}_{carriage['id']}"
+            child_attrs = _CompositionDetails.process(carriage)
+            child_fields = child_attrs.to_gtfs()
+            if child_attrs.kind in CARRIAGES_WITH_CLASSES:
+                child_fields["carriage_class"] = child_attrs.describe_class()
+            child_fields["vehicle_category_id"] = child_id
+            self.insert_vehicle_category(db, child_fields)
+            self.insert_vehicle_coupling(db, id, child_id, idx, carriage.get("hn") or "")
+
+        return _VehicleCategory(id, attrs.accessible, attrs.bikes > 0)
 
     def process_route_stop(
         self,
@@ -339,6 +539,77 @@ class LoadSchedules(Task):
             self.logger.warning("Non-unique trip_id: %s", base)
         self.used_trip_ids.add(id)
         return id
+
+    def pick_composition(self, compositions: Sequence[json.Object]) -> json.Object | None:
+        # Short circuit base cases
+        if not compositions:
+            return None
+        elif len(compositions) == 1:
+            return compositions[0]
+
+        best = list[json.Object]()
+        best_penalty: int = float("inf")  # type: ignore
+
+        for composition in compositions:
+            penalty = min(self.get_date_penalty(Date.from_ymd_str(i)) for i in composition["od"])
+            if penalty < best_penalty:
+                best = [composition]
+                best_penalty = penalty
+            elif penalty == best_penalty:
+                best.append(composition)
+
+        assert best
+        # Ensure there is only one best composition.
+        if len(best) > 1:
+            raise ValueError("TODO: Handle trains with changing compositions")
+        return best[0]
+
+    def insert_vehicle_category(self, db: DBConnection, row: Mapping[str, str]) -> None:
+        db.raw_execute(
+            "INSERT INTO extra_table_rows (table_name, fields_json, row_sort_order) "
+            "VALUES ('vehicle_categories.txt', ?, ?)",
+            (json.dumps(row), self.vehicle_categories_order),
+        )
+        self.vehicle_categories_order += 1
+
+    def insert_vehicle_coupling(
+        self,
+        db: DBConnection,
+        parent_id: str,
+        child_id: str,
+        sequence: int,
+        label: str = "",
+    ) -> None:
+        db.raw_execute(
+            "INSERT INTO extra_table_rows (table_name, row_sort_order, fields_json) "
+            "VALUES ('vehicle_couplings.txt', ?, json_object("
+            "  'parent_id', ?,"
+            "  'child_id', ?,"
+            "  'child_sequence', ?,"
+            "  'child_label', ?))",
+            (self.vehicle_couplings_order, parent_id, child_id, sequence, label),
+        )
+        self.vehicle_couplings_order += 1
+
+    def get_date_penalty(self, d: Date) -> int:
+        """Scores an operating date for picking the most useful time-varying element.
+
+        For example, given different train compositions for 2026-12-01, 2026-12-03 and 2026-12-04,
+        a start_date of 2026-12-02, we'd want to pick the 2026-12-03 one.
+
+        This function compares dates against feed_start_date, and, for the example above,
+        would return the smallest penalty for 2026-12-03.
+
+        Two assumptions are made: the GTFS is refreshed daily, and dates in the future are
+        more useful than the ones in the past.
+        """
+        delta = (d - self.start_date).days
+        if delta < 0:
+            # Date in the past - avoid it if possible, but pick the latest one when possible.
+            # For example, given 2026-12-01, 2026-12-02, 2026-12-03 and start_date=2026-12-04,
+            # we want to pick 2026-12-03.
+            return 999 + abs(delta)
+        return delta
 
 
 def parse_time(x: str, day_offset: int = 0) -> int:
