@@ -11,10 +11,10 @@ from impuls import DBConnection, Task, TaskRuntime
 class _Category(NamedTuple):
     id: str
     class_: str
-    ac_availability: int
-    wifi_availability: int
-    has_couchette: int
-    has_sleeping_rooms: int
+    ac_availability: str
+    wifi_availability: str
+    has_couchette: str
+    has_sleeping_rooms: str
 
 
 class _GoogleSeatingArrangement(NamedTuple):
@@ -35,9 +35,9 @@ class _SeatingArrangement(Enum):
             yield cls.SECOND_CLASS
         if "1" in category.class_:
             yield cls.FIRST_CLASS
-        if category.has_couchette == 1:
+        if category.has_couchette == "1":
             yield cls.COUCHETTE
-        if category.has_sleeping_rooms == 1:
+        if category.has_sleeping_rooms == "1":
             yield cls.SLEEPING
 
     def to_google(self) -> _GoogleSeatingArrangement:
